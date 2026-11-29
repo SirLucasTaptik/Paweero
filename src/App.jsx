@@ -384,12 +384,13 @@ const ANIMALS = [
   { id:9, name:"Max",    emoji:"🐕", species:{en:"Dog",    tr:"Köpek"},   breed:{en:"Labrador Mix",            tr:"Labrador Mix"},             age:{en:"1 yr",     tr:"1 yaş"},    gender:{en:"Male",  tr:"Erkek"}, country:"Cyprus"      , province:"Lefkoşa",    city:"Lefkoşa",  tags:{en:["Vaccinated","Playful","Young"],           tr:["Aşılı","Oyuncu","Genç"]},                 urgent:false, isNew:true,  canFoster:true,  desc:{en:"Max is an energetic and affectionate young dog. Loves running in open spaces.",                                              tr:"Max enerjik ve sevecen genç bir köpek. Açık alanda koşmayı çok seviyor."} },
 ];
 
-const COUNTRIES = ["All Countries","Türkiye","Cyprus","BAE","Katar","Kuveyt","Bahreyn","Umman","Suudi Arabistan","ABD"];
+const COUNTRIES = ["All Countries","Türkiye","Cyprus","Polonya","BAE","Katar","Kuveyt","Bahreyn","Umman","Suudi Arabistan","ABD"];
 
 const COUNTRY_META = {
   // key                  EN label                 TR label            dil    varsayılan il      saat dilimleri                          ISO   telefon                      para
   "Türkiye":         { en:"Turkey",             tr:"Türkiye",         lang:"tr", province:"İstanbul", tz:["Europe/Istanbul","Asia/Istanbul"], iso:"TR", phone:"+90 5XX XXX XX XX",  currency:"TL"  },
   "Cyprus":          { en:"Cyprus",             tr:"Kıbrıs",          lang:"en", province:"Lefkoşa",  tz:["Asia/Nicosia","Europe/Nicosia"],   iso:"CY", phone:"+357 9X XXX XXX",    currency:"EUR" },
+  "Polonya":         { en:"Poland",            tr:"Polonya",         lang:"en", province:"Mazowieckie", tz:["Europe/Warsaw"],              iso:"PL", phone:"+48 XXX XXX XXX",    currency:"PLN" },
   "BAE":             { en:"UAE",                tr:"BAE",             lang:"en", province:"Dubai",    tz:["Asia/Dubai"],                      iso:"AE", phone:"+971 5X XXX XXXX",   currency:"AED" },
   "Katar":           { en:"Qatar",              tr:"Katar",           lang:"en", province:"Doha",     tz:["Asia/Qatar"],                      iso:"QA", phone:"+974 XXXX XXXX",     currency:"QAR" },
   "Kuveyt":          { en:"Kuwait",             tr:"Kuveyt",          lang:"en", province:"Al Asimah",tz:["Asia/Kuwait"],                     iso:"KW", phone:"+965 XXXX XXXX",     currency:"KWD" },
@@ -422,6 +423,24 @@ const PROVINCE_LABELS = {
   "Limassol":   { en:"Limassol",               tr:"Limasol" },
   "Larnaca":    { en:"Larnaca",                tr:"Larnaka" },
   "Paphos":     { en:"Paphos",                 tr:"Baf" },
+  // Polonya — voyvodalıklar. İngilizcede yerleşik karşılıkları var; Türkçede
+  // yok, o yüzden Lehçe adı bırakılıyor (tabelada yazan da o).
+  "Dolnośląskie":         { en:"Lower Silesia",        tr:"Dolnośląskie" },
+  "Kujawsko-Pomorskie":   { en:"Kuyavia-Pomerania",    tr:"Kujawsko-Pomorskie" },
+  "Lubelskie":            { en:"Lublin",               tr:"Lubelskie" },
+  "Lubuskie":             { en:"Lubusz",               tr:"Lubuskie" },
+  "Łódzkie":              { en:"Łódź",                 tr:"Łódzkie" },
+  "Małopolskie":          { en:"Lesser Poland",        tr:"Małopolskie" },
+  "Mazowieckie":          { en:"Masovia",              tr:"Mazowieckie" },
+  "Opolskie":             { en:"Opole",                tr:"Opolskie" },
+  "Podkarpackie":         { en:"Subcarpathia",         tr:"Podkarpackie" },
+  "Podlaskie":            { en:"Podlaskie",            tr:"Podlaskie" },
+  "Pomorskie":            { en:"Pomerania",            tr:"Pomorskie" },
+  "Śląskie":              { en:"Silesia",              tr:"Śląskie" },
+  "Świętokrzyskie":       { en:"Holy Cross",           tr:"Świętokrzyskie" },
+  "Warmińsko-Mazurskie":  { en:"Warmia-Masuria",       tr:"Warmińsko-Mazurskie" },
+  "Wielkopolskie":        { en:"Greater Poland",       tr:"Wielkopolskie" },
+  "Zachodniopomorskie":   { en:"West Pomerania",       tr:"Zachodniopomorskie" },
 };
 
 // "Tümü" seçenekleri ülke değil, ayrı tutulur.
@@ -450,6 +469,7 @@ const PROVINCES = {
   "Türkiye":        ["All Provinces","Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"],
   // Ada tek ülke olarak listelenir; ilçe anahtarları kayıtlarda saklandığı gibi kalır.
   "Cyprus":         ["All Provinces","Lefkoşa","Nicosia","Girne","Limassol","Larnaca","Paphos","Gazimağusa","Famagusta","Güzelyurt","İskele","Lefke"],
+  "Polonya":        ["All Provinces","Dolnośląskie","Kujawsko-Pomorskie","Lubelskie","Lubuskie","Łódzkie","Małopolskie","Mazowieckie","Opolskie","Podkarpackie","Podlaskie","Pomorskie","Śląskie","Świętokrzyskie","Warmińsko-Mazurskie","Wielkopolskie","Zachodniopomorskie"],
   "BAE":            ["All Provinces","Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain"],
   "Katar":           ["All Provinces","Doha","Al Rayyan","Al Wakrah","Umm Salal","Al Daayen","Al Khor","Al Shamal","Al Shahaniya"],
   "Kuveyt":          ["All Provinces","Al Asimah","Hawalli","Farwaniya","Mubarak Al-Kabeer","Ahmadi","Jahra"],
@@ -551,6 +571,24 @@ const CITIES = {
   "Güzelyurt":       ["All Cities","Güzelyurt Merkez","Zümrütköy","Bostancı","Kalkanlı","Aydınköy","Yayla","Akçay","Şahinler","Serhatköy","Doğancı","Gayretköy","Güneşköy","Yuvacık","Mevlevi Güzelyurt","Aşağı Bostancı","Kırıkkale Güzelyurt"],
   "İskele":          ["All Cities","İskele Merkez","Boğaz","Bafra","Kumyalı","Ziyamet","Mehmetçik","Büyükkonuk","Yeni Erenköy","Dipkarpaz","Sipahi","Avtepe","Kaplıca","Balalan","Yarköy","Kurtuluş","Tuzluca","Çayırova","Adaçay","Ardahan","Esenköy","Gelincik","Kilitkaya","Kuruova","Mersinlik","Tatlısu","Topçuköy","Turnalar","Zeybekköy","Altınova","Bahçeli İskele","Derince","Ergazi İskele","Karpaz","Sazlıköy","Yedikonuk","Yenierenköy Sahil","Long Beach","Bogaz Sahil"],
   "Lefke":           ["All Cities","Lefke Merkez","Gemikonağı","Yeşilyurt","Gaziveren","Yedidalga","Bağlıköy","Cengizköy","Denizli","Taşpınar","Çamlıköy","Doğancı Lefke","Elmalı","Yeşilırmak","Aplıç","Karadağ"],
+
+  // ── Polonya — 16 voyvodalık, voyvodalık başına başlıca şehirler ──
+  "Dolnośląskie":        ["All Cities","Wrocław","Wałbrzych","Legnica","Jelenia Góra","Lubin","Głogów","Świdnica","Bolesławiec","Oleśnica","Dzierżoniów","Zgorzelec","Bielawa","Oława","Polkowice","Kłodzko","Nowa Ruda","Jawor","Kamienna Góra","Góra","Strzelin","Trzebnica","Środa Śląska","Milicz","Lwówek Śląski","Złotoryja","Chojnów","Brzeg Dolny","Siechnice","Karpacz","Szklarska Poręba"],
+  "Kujawsko-Pomorskie":  ["All Cities","Bydgoszcz","Toruń","Włocławek","Grudziądz","Inowrocław","Brodnica","Świecie","Chełmno","Nakło nad Notecią","Rypin","Lipno","Solec Kujawski","Tuchola","Żnin","Mogilno","Golub-Dobrzyń","Aleksandrów Kujawski","Ciechocinek","Wąbrzeźno","Sępólno Krajeńskie","Radziejów","Koronowo","Kruszwica","Janikowo","Barcin"],
+  "Lubelskie":           ["All Cities","Lublin","Zamość","Chełm","Biała Podlaska","Puławy","Świdnik","Kraśnik","Biłgoraj","Łuków","Lubartów","Tomaszów Lubelski","Krasnystaw","Hrubieszów","Międzyrzec Podlaski","Dęblin","Ryki","Parczew","Janów Lubelski","Włodawa","Radzyń Podlaski","Opole Lubelskie","Bychawa","Terespol","Poniatowa","Rejowiec Fabryczny"],
+  "Lubuskie":            ["All Cities","Zielona Góra","Gorzów Wielkopolski","Nowa Sól","Żary","Żagań","Świebodzin","Międzyrzecz","Słubice","Kostrzyn nad Odrą","Sulechów","Gubin","Krosno Odrzańskie","Strzelce Krajeńskie","Drezdenko","Wschowa","Szprotawa","Lubsko","Skwierzyna","Sulęcin","Witnica","Czerwieńsk","Nowogród Bobrzański","Rzepin","Dobiegniew","Bytom Odrzański"],
+  "Łódzkie":             ["All Cities","Łódź","Piotrków Trybunalski","Pabianice","Tomaszów Mazowiecki","Bełchatów","Zgierz","Skierniewice","Radomsko","Kutno","Sieradz","Zduńska Wola","Łowicz","Wieluń","Opoczno","Rawa Mazowiecka","Łask","Aleksandrów Łódzki","Konstantynów Łódzki","Ozorków","Głowno","Brzeziny","Koluszki","Łęczyca","Poddębice","Pajęczno"],
+  "Małopolskie":         ["All Cities","Kraków","Tarnów","Nowy Sącz","Oświęcim","Chrzanów","Olkusz","Nowy Targ","Bochnia","Gorlice","Zakopane","Skawina","Wieliczka","Andrychów","Brzesko","Trzebinia","Libiąż","Myślenice","Wadowice","Limanowa","Dąbrowa Tarnowska","Krynica-Zdrój","Miechów","Sucha Beskidzka","Proszowice","Niepołomice"],
+  "Mazowieckie":         ["All Cities","Warszawa","Radom","Płock","Siedlce","Pruszków","Legionowo","Ostrołęka","Otwock","Piaseczno","Ciechanów","Żyrardów","Mińsk Mazowiecki","Wołomin","Nowy Dwór Mazowiecki","Grodzisk Mazowiecki","Sochaczew","Marki","Ząbki","Józefów","Wyszków","Płońsk","Sokołów Podlaski","Garwolin","Kozienice","Pułtusk","Gostynin","Przasnysz","Maków Mazowiecki","Węgrów","Łosice"],
+  "Opolskie":            ["All Cities","Opole","Kędzierzyn-Koźle","Nysa","Brzeg","Kluczbork","Strzelce Opolskie","Krapkowice","Prudnik","Namysłów","Głuchołazy","Ozimek","Zdzieszowice","Głubczyce","Olesno","Grodków","Praszka","Zawadzkie","Gogolin","Lewin Brzeski","Paczków","Niemodlin","Wołczyn","Baborów","Biała","Korfantów"],
+  "Podkarpackie":        ["All Cities","Rzeszów","Przemyśl","Stalowa Wola","Mielec","Tarnobrzeg","Krosno","Dębica","Jarosław","Sanok","Jasło","Łańcut","Nisko","Ropczyce","Nowa Dęba","Leżajsk","Lubaczów","Ustrzyki Dolne","Kolbuszowa","Strzyżów","Brzozów","Przeworsk","Sędziszów Małopolski","Głogów Małopolski","Boguchwała","Rymanów"],
+  "Podlaskie":           ["All Cities","Białystok","Suwałki","Łomża","Augustów","Bielsk Podlaski","Zambrów","Grajewo","Hajnówka","Sokółka","Siemiatycze","Mońki","Wysokie Mazowieckie","Kolno","Łapy","Czarna Białostocka","Sejny","Dąbrowa Białostocka","Supraśl","Wasilków","Ciechanowiec","Knyszyn","Choroszcz","Lipsk","Szczuczyn","Michałowo"],
+  "Pomorskie":           ["All Cities","Gdańsk","Gdynia","Słupsk","Sopot","Tczew","Starogard Gdański","Wejherowo","Rumia","Chojnice","Malbork","Kwidzyn","Lębork","Reda","Pruszcz Gdański","Kościerzyna","Bytów","Człuchów","Ustka","Puck","Kartuzy","Władysławowo","Hel","Nowy Dwór Gdański","Sztum","Żukowo"],
+  "Śląskie":             ["All Cities","Katowice","Częstochowa","Sosnowiec","Gliwice","Zabrze","Bielsko-Biała","Bytom","Ruda Śląska","Rybnik","Tychy","Dąbrowa Górnicza","Chorzów","Jaworzno","Jastrzębie-Zdrój","Mysłowice","Siemianowice Śląskie","Żory","Piekary Śląskie","Świętochłowice","Zawiercie","Tarnowskie Góry","Będzin","Racibórz","Wodzisław Śląski","Cieszyn","Mikołów","Czechowice-Dziedzice","Knurów","Pszczyna","Lubliniec","Myszków","Ustroń","Wisła","Żywiec"],
+  "Świętokrzyskie":      ["All Cities","Kielce","Ostrowiec Świętokrzyski","Starachowice","Skarżysko-Kamienna","Sandomierz","Końskie","Jędrzejów","Busko-Zdrój","Staszów","Pińczów","Włoszczowa","Opatów","Kazimierza Wielka","Chmielnik","Suchedniów","Połaniec","Morawica","Chęciny","Bodzentyn","Daleszyce","Zagnańsk","Małogoszcz","Stąporków","Ćmielów","Osiek"],
+  "Warmińsko-Mazurskie": ["All Cities","Olsztyn","Elbląg","Ełk","Ostróda","Iława","Giżycko","Kętrzyn","Szczytno","Bartoszyce","Mrągowo","Działdowo","Braniewo","Pisz","Lidzbark Warmiński","Olecko","Nidzica","Nowe Miasto Lubawskie","Gołdap","Węgorzewo","Morąg","Dobre Miasto","Lubawa","Pasłęk","Orneta","Mikołajki"],
+  "Wielkopolskie":       ["All Cities","Poznań","Kalisz","Konin","Piła","Ostrów Wielkopolski","Gniezno","Leszno","Swarzędz","Luboń","Września","Krotoszyn","Śrem","Jarocin","Turek","Koło","Wągrowiec","Rawicz","Kościan","Szamotuły","Gostyń","Oborniki","Nowy Tomyśl","Czarnków","Złotów","Chodzież","Pleszew","Trzcianka","Wolsztyn","Środa Wielkopolska","Murowana Goślina"],
+  "Zachodniopomorskie":  ["All Cities","Szczecin","Koszalin","Stargard","Kołobrzeg","Świnoujście","Szczecinek","Police","Wałcz","Gryfino","Białogard","Goleniów","Nowogard","Świdwin","Gryfice","Choszczno","Darłowo","Myślibórz","Barlinek","Drawsko Pomorskie","Łobez","Dębno","Trzebiatów","Kamień Pomorski","Międzyzdroje","Pyrzyce"],
 
   // ── BAE / UAE — emirates and their communities ──
   "Dubai":           ["All Cities","Al Barari","Al Barsha","Al Barsha Heights (Tecom)","Al Barsha South","Al Furjan","Al Garhoud","Al Jaddaf","Al Jafiliya","Al Karama","Al Khawaneej","Al Mankhool","Al Mizhar","Al Muraqqabat","Al Nahda","Al Quoz","Al Qusais","Al Rashidiya","Al Rigga","Al Safa","Al Satwa","Al Sufouh","Al Twar","Al Warqa","Al Wasl","Arabian Ranches","Arjan","Bluewaters Island","Bur Dubai","Business Bay","City Walk","Culture Village","Damac Hills","Deira","Discovery Gardens","Downtown Dubai","Dubai Creek Harbour","Dubai Design District (d3)","Dubai Festival City","Dubai Healthcare City","Dubai Hills Estate","Dubai Internet City","Dubai Investment Park (DIP)","Dubai Marina","Dubai Media City","Dubai Production City (IMPZ)","Dubai Silicon Oasis","Dubai South","Dubai Sports City","Dubai Studio City","DIFC","Emirates Hills","Expo City","Green Community","Hatta","International City","Jebel Ali","Jumeirah","Jumeirah Beach Residence (JBR)","Jumeirah Golf Estates","Jumeirah Islands","Jumeirah Lake Towers (JLT)","Jumeirah Park","Jumeirah Village Circle (JVC)","Jumeirah Village Triangle (JVT)","Knowledge Village","La Mer","Living Legends","Meydan","Mirdif","Motor City","Mudon","Muhaisnah","Nad Al Sheba","Nadd Al Hamar","Oud Metha","Palm Jumeirah","Pearl Jumeirah","Port Saeed","Ras Al Khor","Remraam","Sheikh Zayed Road","The Greens","The Lakes","The Meadows","The Springs","The Villa","The Views","Town Square","Umm Al Sheif","Umm Ramool","Umm Suqeim","Warsan","World Trade Centre","Za'abeel"],
@@ -718,6 +756,23 @@ const PROVINCE_COORDS = {
   "Madinah":[24.47,39.61],"Eastern Province":[26.42,50.09],"Asir":[18.22,42.51],"Tabuk":[28.38,36.57],
   "Hail":[27.52,41.69],"Northern Borders":[30.98,41.04],"Jazan":[16.89,42.57],"Najran":[17.49,44.13],
   "Al Bahah":[20.01,41.47],"Al Jouf":[29.97,40.20],"Qassim":[26.33,43.97],
+  // Polonya — voyvodalık başına büyük şehirler
+  "Dolnośląskie":           [[51.11,17.04],[50.77,16.28],[51.21,16.16],[50.90,15.73]],
+  "Kujawsko-Pomorskie":     [[53.12,18.01],[53.01,18.60],[52.65,19.07],[53.48,18.75]],
+  "Lubelskie":              [[51.25,22.57],[50.72,23.25],[51.14,23.47],[52.03,23.12]],
+  "Lubuskie":               [[51.94,15.51],[52.74,15.23]],
+  "Łódzkie":                [[51.76,19.46],[51.40,19.70],[51.37,19.36]],
+  "Małopolskie":            [[50.06,19.94],[50.01,20.99],[49.62,20.70],[49.30,19.95]],
+  "Mazowieckie":            [[52.23,21.01],[51.40,21.15],[52.55,19.71],[52.17,22.29],[53.08,21.57]],
+  "Opolskie":               [[50.67,17.92],[50.35,18.23],[50.47,17.33]],
+  "Podkarpackie":           [[50.04,22.00],[49.78,22.77],[50.58,22.05],[49.69,21.77]],
+  "Podlaskie":              [[53.13,23.17],[54.10,22.93],[53.18,22.06]],
+  "Pomorskie":              [[54.35,18.65],[54.52,18.53],[54.46,17.03],[53.70,17.56]],
+  "Śląskie":                [[50.26,19.02],[50.81,19.12],[49.82,19.04],[50.10,18.54]],
+  "Świętokrzyskie":         [[50.87,20.63],[50.93,21.39],[50.68,21.75]],
+  "Warmińsko-Mazurskie":    [[53.78,20.49],[54.16,19.40],[53.83,22.36],[53.60,19.57]],
+  "Wielkopolskie":          [[52.41,16.93],[51.76,18.09],[52.22,18.25],[53.15,16.74],[51.84,16.58]],
+  "Zachodniopomorskie":     [[53.43,14.55],[54.19,16.18],[54.18,15.58],[53.71,16.70]],
   // ABD — eyalet başına nüfus merkezleri. Coğrafi merkez kullanmak New York'u
   // New Jersey'ye, Chicago'yu Indiana'ya düşürüyordu.
   "Alabama":                 [[33.52,-86.81],[30.69,-88.04]],
