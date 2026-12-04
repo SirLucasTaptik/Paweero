@@ -12,6 +12,10 @@
       "destination": "/api/og?lang=:lang&type=:type&slug=:slug"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
