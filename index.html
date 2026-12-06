@@ -48,6 +48,15 @@
         "areaServed": ["TR", "CY", "AE", "QA", "KW", "BH", "OM", "SA", "US"]
       }
     </script>
+    <!-- Google Analytics 4 (Paweero web akışı). Tek sayfalı uygulamada sayfa
+         geçişlerini GA4'ün "geliştirilmiş ölçüm"ü tarayıcı geçmişinden sayar. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-08BSCGCYBD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-08BSCGCYBD');
+    </script>
   </head>
   <body>
     <div id="root"></div>
