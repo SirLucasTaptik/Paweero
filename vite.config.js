@@ -189,6 +189,13 @@ function prerenderPlugin() {
             continue
           }
           for (const [re, rep] of swaps) html = html.replace(re, () => rep)
+          // index.html'deki ana sayfa H1'i: TR ana sayfada Türkçesi yazılır; diğer
+          // sayfalarda ana sayfanın başlığı yanıltıcı olacağı için kaldırılır.
+          // Metinler src/App.jsx'teki heroH1 + heroH1Em ile aynı.
+          const h1 = r.key === 'home'
+            ? `<h1 data-seo="h1">${lang === 'tr' ? 'Hayvan refahı için ücretsiz platform.' : 'A free platform for animal welfare.'}</h1>`
+            : ''
+          html = html.replace(/<h1 data-seo="h1">[^<]*<\/h1>/, () => h1)
 
           const dir = resolve(dist, `${lang}${r.path}`)
           mkdirSync(dir, { recursive: true })
