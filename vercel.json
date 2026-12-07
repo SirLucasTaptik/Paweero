@@ -16,7 +16,23 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/:lang(tr|en)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en)/:tab(animals|lost-found|help|about)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en)/:tab(animals|lost-found|help)/:seg",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(animals|lost-found|help|about)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(animals|lost-found|help)/:seg",
       "destination": "/index.html"
     }
   ],

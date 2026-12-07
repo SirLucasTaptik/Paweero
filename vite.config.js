@@ -152,6 +152,18 @@ function prerenderPlugin() {
       }
       const { PAGE_META, SUB_META } = pageMeta(countryCount)
 
+      // vercel.json yalnızca uygulamanın tanıdığı adresleri index.html'e
+      // yönlendirir; geri kalanlar gerçek 404 kodu ile bu sayfayı alır. Uygulama
+      // tanımadığı adreste zaten "Sayfa bulunamadı" ekranını çizer; burada sadece
+      // ham HTML'e noindex yazılır ki Google bu sayfayı hiç dizine almasın.
+      const robotsRe = /<meta name="robots" content="[^"]*" \/>/
+      if (robotsRe.test(template)) {
+        writeFileSync(resolve(dist, '404.html'),
+          template.replace(robotsRe, () => '<meta name="robots" content="noindex" />'))
+      } else {
+        console.warn('[prerender] 404.html atlandı: index.html\'de robots etiketi yok')
+      }
+
       let written = 0
       for (const lang of LANGS) {
         for (const r of PRERENDER_ROUTES) {
