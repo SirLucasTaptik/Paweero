@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pageMeta } from './src/pageMeta.js'
 
 // Build damgası. Vercel bu değişkenleri build sırasında verir; yerelde tanımsız
 // oldukları için "dev" damgası çıkar. Amaç: siteye bakıp hangi commit'in yayında
@@ -110,8 +111,98 @@ ${entries.join('\n')}
   }
 }
 
+// Sabit sayfaların ilk HTML'i. Uygulama tek bir index.html'den çiziliyor; o
+// dosyada ana sayfanın başlığı ve canonical'ı yazdığı için JavaScript
+// çalıştırmayan tarayıcılar (Bing'in bir kısmı, yapay zekâ arama botları) her
+// adresi ana sayfa sanıyordu. Burada her dil/sayfa için index.html'in bir kopyası
+// kendi başlığı, açıklaması, canonical'ı ve hreflang'i ile dist/<dil>/<yol>/
+// altına yazılır. Vercel önce dosyaya baktığı için bu adresler doğrudan bu
+// kopyayı döndürür; uygulama aynı şekilde açılır, meta etiketlerini zaten
+// aynı metinlerle (src/pageMeta.js) yeniden yazar.
+// İlan sayfaları veritabanından geldiği için burada değil.
+const PRERENDER_ROUTES = [
+  { path: '',               key: 'home' },
+  { path: '/animals',       key: 'animals' },
+  { path: '/animals/foster', sub: 'animals/foster' },
+  { path: '/lost-found',    key: 'lostfound' },
+  { path: '/help',          key: 'help' },
+  { path: '/help/helped',   sub: 'help/helped' },
+  { path: '/about',         key: 'about' },
+]
+
+const escAttr = (v) => String(v)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+function prerenderPlugin() {
+  return {
+    name: 'paweero-prerender',
+    apply: 'build',
+    closeBundle() {
+      const dist = resolve(process.cwd(), 'dist')
+      let template, countryCount
+      try {
+        template = readFileSync(resolve(dist, 'index.html'), 'utf8')
+        // Ülke sayısı uygulamadaki COUNTRIES listesinden ("All Countries" hariç).
+        const src = readFileSync(resolve(process.cwd(), 'src/App.jsx'), 'utf8')
+        const m = src.match(/const COUNTRIES = (\[[^\]]*\]);/)
+        countryCount = JSON.parse(m[1]).length - 1
+      } catch (e) {
+        console.warn('[prerender] atlandı:', e.message)
+        return
+      }
+      const { PAGE_META, SUB_META } = pageMeta(countryCount)
+
+      let written = 0
+      for (const lang of LANGS) {
+        for (const r of PRERENDER_ROUTES) {
+          const meta = (r.sub ? SUB_META[r.sub] : PAGE_META[r.key])[lang]
+          const path = `/${lang}${r.path}`
+          const url = SITE + path
+          const title = escAttr(meta.title)
+          const desc = escAttr(meta.desc)
+          // data-seo: uygulamanın applyHreflang'i bunları silip kendininkini yazar, kopya kalmaz.
+          const hreflang = LANGS.map(l =>
+            `<link rel="alternate" hreflang="${l}" href="${SITE}/${l}${r.path}" data-seo="hreflang" />`
+          ).concat(`<link rel="alternate" hreflang="x-default" href="${SITE}/en${r.path}" data-seo="hreflang" />`)
+            .join('\n    ')
+
+          // Her değiştirme tam bir eşleşme bulmalı; bulamazsa (index.html
+          // değişmişse) yanlış etiketli sayfa yazmak yerine o sayfa atlanır ve
+          // adres eskisi gibi genel index.html'e düşer.
+          const swaps = [
+            [/<html lang="[^"]*">/, `<html lang="${lang}">`],
+            [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+            [/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${desc}" />`],
+            [/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />\n    ${hreflang}`],
+            [/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`],
+            [/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${desc}" />`],
+            [/<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${r.path ? 'article' : 'website'}" />`],
+            [/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`],
+            [/<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${lang === 'tr' ? 'tr_TR' : 'en_US'}" />`],
+            [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`],
+            [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${desc}" />`],
+          ]
+          let html = template
+          const missing = swaps.filter(([re]) => !re.test(html))
+          if (missing.length) {
+            console.warn(`[prerender] ${path} atlandı: index.html'de beklenen etiket yok (${missing[0][0]})`)
+            continue
+          }
+          for (const [re, rep] of swaps) html = html.replace(re, () => rep)
+
+          const dir = resolve(dist, `${lang}${r.path}`)
+          mkdirSync(dir, { recursive: true })
+          writeFileSync(resolve(dir, 'index.html'), html)
+          written++
+        }
+      }
+      console.log(`[prerender] ${written} sayfa yazıldı`)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), sitemapPlugin()],
+  plugins: [react(), sitemapPlugin(), prerenderPlugin()],
   define: { __BUILD_INFO__: JSON.stringify(BUILD_INFO) },
   build: {
     rollupOptions: {
