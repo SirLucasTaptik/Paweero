@@ -130,6 +130,19 @@ const PRERENDER_ROUTES = [
   { path: '/about',         key: 'about' },
 ]
 
+// index.html'deki <nav data-seo="links"> içeriği, her dilin kopyasında o dilin
+// menü etiketleriyle (src/App.jsx T, src/About.jsx navLabel) yeniden yazılır.
+const NAV_LABELS = {
+  en: ['Home', 'Adopt &amp; Foster', 'Foster', 'Lost &amp; Found', 'Report', 'Helped', 'About Paweero'],
+  tr: ['Ana Sayfa', 'Sahiplen &amp; Bakım', 'Geçici Bakım', 'Kayıp &amp; Bulunan', 'Bildir', 'Yardım Edildi', 'Paweero Hakkında'],
+}
+const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
+  const other = LANGS.find(l => l !== lang)
+  const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
+  links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
+  return [lang, links.join(' ')]
+}))
+
 const escAttr = (v) => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -181,6 +194,7 @@ function prerenderPlugin() {
             [/<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${lang === 'tr' ? 'tr_TR' : 'en_US'}" />`],
             [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`],
             [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${desc}" />`],
+            [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
           ]
           let html = template
           const missing = swaps.filter(([re]) => !re.test(html))
