@@ -143,6 +143,14 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   return [lang, links.join(' ')]
 }))
 
+// index.html'deki <h1 data-seo="h1"> her kopyada o sayfaya göre yeniden yazılır.
+// Ana sayfa: uygulamanın hero başlığı (src/App.jsx T.heroH1 + heroH1Em).
+// Diğer sayfalar: src/pageMeta.js başlığının " | " öncesi kısmı.
+const HOME_H1 = {
+  en: 'A free platform for animal welfare.',
+  tr: 'Hayvan refahı için ücretsiz platform.',
+}
+
 const escAttr = (v) => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -185,6 +193,7 @@ function prerenderPlugin() {
           const url = SITE + path
           const title = escAttr(meta.title)
           const desc = escAttr(meta.desc)
+          const h1 = escAttr(r.path ? meta.title.split(' | ')[0] : HOME_H1[lang])
           // data-seo: uygulamanın applyHreflang'i bunları silip kendininkini yazar, kopya kalmaz.
           const hreflang = LANGS.map(l =>
             `<link rel="alternate" hreflang="${l}" href="${SITE}/${l}${r.path}" data-seo="hreflang" />`
@@ -207,6 +216,7 @@ function prerenderPlugin() {
             [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`],
             [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${desc}" />`],
             [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
+            [/(?<=<h1 data-seo="h1"[^>]*>)[^<]*(?=<\/h1>)/, h1],
           ]
           let html = template
           const missing = swaps.filter(([re]) => !re.test(html))
