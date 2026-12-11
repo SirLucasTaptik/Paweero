@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { AboutPage, ABOUT_STYLES, aboutNavLabel } from "./About.jsx";
 import { pageMeta } from "./pageMeta.js";
+import { CYPRUS_SEGMENT, cyprusWelfareHtml, cyprusFaqJsonLd } from "./cyprusWelfare.js";
 
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://uyuqcpttdbejaakbwzyl.supabase.co";
@@ -964,8 +965,8 @@ const publicReporterLabel = (username, name, lang) => {
 // indeksleyecek tek bir sayfa vermek demek. Artık her görünümün gerçek bir
 // adresi var ve ilanlar tekil olarak paylaşılabiliyor.
 const SITE_URL = "https://paweero.com";
-const TAB_SEGMENT = { home:"", animals:"animals", lostfound:"lost-found", help:"help", about:"about" };
-const SEGMENT_TAB = { "":"home", "animals":"animals", "lost-found":"lostfound", "help":"help", "about":"about" };
+const TAB_SEGMENT = { home:"", animals:"animals", lostfound:"lost-found", help:"help", about:"about", cyprus:CYPRUS_SEGMENT };
+const SEGMENT_TAB = { "":"home", "animals":"animals", "lost-found":"lostfound", "help":"help", "about":"about", [CYPRUS_SEGMENT]:"cyprus" };
 // Alt görünümler ayrı adres alır — /animals ve /animals/foster farklı listeler.
 // Varsayılan alt görünüm adrese yazılmaz: /animals ile /animals/adopt aynı sayfa
 // olurdu ve Google bunu kopya içerik sayardı. /animals/adopt yazılırsa çalışır,
@@ -1102,6 +1103,16 @@ function applyBreadcrumb(trail) {
       "@type":"ListItem", position:i + 1, name:t.name, item:SITE_URL + t.path,
     })),
   });
+}
+
+// SSS yapısal verisi (FAQPage). Build bunu ilgili sayfanın ilk HTML'ine aynı
+// data-seo etiketiyle yazar; burada üzerine yazılır ya da başka sayfada boşaltılır.
+function applyFaq(json) {
+  const el = upsertTag('script[data-seo="faq"]', () => {
+    const s = document.createElement("script");
+    s.type = "application/ld+json"; s.dataset.seo = "faq"; return s;
+  });
+  el.textContent = json || "";
 }
 
 const APP_STEPS = [{id:1,title:"Personal"},{id:2,title:"Home"},{id:3,title:"Lifestyle"},{id:4,title:"Experience"},{id:5,title:"Review"}];
@@ -2764,6 +2775,7 @@ export default function App() {
     if (typeof window === "undefined") return;
     const L = lang === "tr" ? "tr" : "en";
     const crumbHome = { name: L === "tr" ? "Ana Sayfa" : "Home", path: "/" };
+    applyFaq(tab === "cyprus" && !detailAnimal && !detailLF && !detailReport ? cyprusFaqJsonLd(L) : null);
 
     if (detailAnimal) {
       const a = detailAnimal;
@@ -3893,6 +3905,27 @@ export default function App() {
               if (key === "help")    { setHelpSub("active"); goTab("help");  return; }
               goTab(key);
             }}
+          />
+        )}
+
+        {/* ═════════════════════ CYPRUS ANIMAL WELFARE ══════════════════════ */}
+        {/* Metin src/cyprusWelfare.js'te; build aynı HTML'i ilk sayfaya yazar.
+            Site içi linkler sayfayı yeniden yüklemeden ilgili sekmeyi açar. */}
+        {tab === "cyprus" && (
+          <div
+            onClick={(e) => {
+              const a = e.target.closest && e.target.closest("a[href^='/']");
+              if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              const r = parseLocation(a.getAttribute("href"));
+              if (r.tab === "notfound" || r.seg) return;
+              e.preventDefault();
+              window.history.pushState({}, "", a.getAttribute("href"));
+              if (r.tab === "animals") setASub(r.sub || "adopt");
+              if (r.tab === "help") setHelpSub(r.sub || "active");
+              goTab(r.tab);
+              window.scrollTo(0, 0);
+            }}
+            dangerouslySetInnerHTML={{ __html: cyprusWelfareHtml(lang === "tr" ? "tr" : "en") }}
           />
         )}
 
@@ -5085,6 +5118,11 @@ export default function App() {
       {tab !== "about" && (
         <div className="site-foot">
           <button className="site-foot-l" onClick={() => goTab("about")}>{aboutNavLabel(lang)}</button>
+          {tab !== "cyprus" && (
+            <button className="site-foot-l" onClick={() => goTab("cyprus")}>
+              {lang === "tr" ? "Kıbrıs Hayvan Refahı" : "Cyprus Animal Welfare"}
+            </button>
+          )}
         </div>
       )}
 

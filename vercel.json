@@ -21,7 +21,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:lang(tr|en)/:tab(animals|lost-found|help|about)",
+      "source": "/:lang(tr|en)/:tab(animals|lost-found|help|about|cyprus-animal-welfare)",
       "destination": "/index.html"
     },
     {
@@ -29,7 +29,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:tab(animals|lost-found|help|about)",
+      "source": "/:tab(animals|lost-found|help|about|cyprus-animal-welfare)",
       "destination": "/index.html"
     },
     {

@@ -41,6 +41,13 @@ export function pageMeta(COUNTRY_COUNT) {
       tr: { title:"Tehlikedeki Hayvanı Bildir | Paweero",
             desc:"Yaralı, hasta ya da terk edilmiş hayvanları bildir, yakınındaki aktif kurtarma çağrılarını gör. Ücretsiz ve herkese açık." },
     },
+    // İçerik: src/cyprusWelfare.js
+    cyprus: {
+      en: { title:"Cyprus Animal Welfare | Paweero",
+            desc:"Cyprus animal welfare on one free platform: report animals in distress, foster or adopt rescued animals and post lost & found pets across the island." },
+      tr: { title:"Kıbrıs Hayvan Refahı | Paweero",
+            desc:"Kıbrıs'ta hayvan refahı için ücretsiz platform: tehlikedeki hayvanları bildir, geçici bakım ver, sahiplen ya da adanın her yerinde kayıp ilanı ver." },
+    },
   };
 
   // Varsayılan olmayan alt görünümlerin kendi başlığı olur; aksi hâlde /animals ile
