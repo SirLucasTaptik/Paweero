@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pageMeta } from './src/pageMeta.js'
+import { cyprusWelfareHtml, cyprusFaqJsonLd } from './src/cyprusWelfare.js'
 
 // Build damgası. Vercel bu değişkenleri build sırasında verir; yerelde tanımsız
 // oldukları için "dev" damgası çıkar. Amaç: siteye bakıp hangi commit'in yayında
@@ -39,6 +40,7 @@ const STATIC_ROUTES = [
   { path: '/help',             priority: '0.9', changefreq: 'hourly' },
   { path: '/help/helped',      priority: '0.6', changefreq: 'weekly' },
   { path: '/about',            priority: '0.7', changefreq: 'monthly' },
+  { path: '/cyprus-animal-welfare', priority: '0.7', changefreq: 'monthly' },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -128,13 +130,14 @@ const PRERENDER_ROUTES = [
   { path: '/help',          key: 'help' },
   { path: '/help/helped',   sub: 'help/helped' },
   { path: '/about',         key: 'about' },
+  { path: '/cyprus-animal-welfare', key: 'cyprus' },
 ]
 
 // index.html'deki <nav data-seo="links"> içeriği, her dilin kopyasında o dilin
 // menü etiketleriyle (src/App.jsx T, src/About.jsx navLabel) yeniden yazılır.
 const NAV_LABELS = {
-  en: ['Home', 'Adopt &amp; Foster', 'Foster', 'Lost &amp; Found', 'Report', 'Helped', 'About Paweero'],
-  tr: ['Ana Sayfa', 'Sahiplen &amp; Bakım', 'Geçici Bakım', 'Kayıp &amp; Bulunan', 'Bildir', 'Yardım Edildi', 'Paweero Hakkında'],
+  en: ['Home', 'Adopt &amp; Foster', 'Foster', 'Lost &amp; Found', 'Report', 'Helped', 'About Paweero', 'Cyprus Animal Welfare'],
+  tr: ['Ana Sayfa', 'Sahiplen &amp; Bakım', 'Geçici Bakım', 'Kayıp &amp; Bulunan', 'Bildir', 'Yardım Edildi', 'Paweero Hakkında', 'Kıbrıs Hayvan Refahı'],
 }
 const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   const other = LANGS.find(l => l !== lang)
@@ -233,8 +236,13 @@ function prerenderPlugin() {
             [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
             r.key === 'home'
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, HOME_SECTION[lang]]
-              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, ''],
+              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, r.key === 'cyprus' ? cyprusWelfareHtml(lang) : ''],
           ]
+          // Kıbrıs sayfası: metnin tamamı yukarıda #root'a yazıldı; burada SSS
+          // yapısal verisi (src/App.jsx applyFaq ile aynı data-seo etiketi).
+          if (r.key === 'cyprus') {
+            swaps.push([/<\/head>/, `  <script type="application/ld+json" data-seo="faq">${cyprusFaqJsonLd(lang)}</script>\n  </head>`])
+          }
           // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
           // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama
           // açılınca bu etiketi bulup üzerine yazar, kopya kalmaz.

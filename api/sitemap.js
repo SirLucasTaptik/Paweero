@@ -32,6 +32,7 @@ const STATIC_PAGES = [
   { path: "/help",            changefreq: "hourly",  priority: "0.8" },
   { path: "/help/helped",     changefreq: "daily",   priority: "0.6" },
   { path: "/about",           changefreq: "monthly", priority: "0.5" },
+  { path: "/cyprus-animal-welfare", changefreq: "monthly", priority: "0.6" },
 ];
 
 // Hangi kayıtlar haritaya girer: uygulamanın listelerde gösterdikleri.
