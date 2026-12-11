@@ -143,18 +143,19 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   return [lang, links.join(' ')]
 }))
 
-// index.html'deki <section data-seo="home"> (ana sayfanın "Browse by goal"
-// bölümü, H2 ara başlığıyla) ana sayfa kopyalarında o dilin metinleriyle
-// (src/App.jsx T: browseByGoal, adoptTitle/adoptDesc ...) yeniden yazılır,
+// index.html'deki <section data-seo="home"> (ana sayfanın "Recently added" ve
+// "Browse by goal" bölümleri, H2 ara başlıklarıyla) ana sayfa kopyalarında o
+// dilin metinleriyle (src/App.jsx T: recentlyAdded, browseAnimals, browseByGoal,
+// adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
 const HOME_GOALS = {
-  en: { h2: 'Browse by goal', items: [
+  en: { recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { h2: 'Ne yapmak istiyorsun?', items: [
+  tr: { recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
     ['/lost-found', 'Kayıp &amp; Bulunan', 'Kayıp ilanı ver ya da bulunan hayvanları görüntüle.'],
@@ -164,7 +165,7 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  return [lang, `<h2>${g.h2}</h2><ul>${items}</ul>`]
+  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`]
 }))
 
 const escAttr = (v) => String(v)
