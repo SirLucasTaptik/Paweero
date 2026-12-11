@@ -139,6 +139,8 @@ const NAV_LABELS = {
 const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   const other = LANGS.find(l => l !== lang)
   const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
+  // İletişim: Hakkında sayfasındaki #contact bölümü (src/App.jsx T.contact etiketi).
+  links.push(`<a href="/${lang}/about#contact">${lang === 'tr' ? 'İletişim' : 'Contact'}</a>`)
   links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
   return [lang, links.join(' ')]
 }))
