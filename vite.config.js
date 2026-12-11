@@ -170,6 +170,94 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
 const escAttr = (v) => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// Alt sayfaların ham HTML'inde yalnızca menü linkleri vardı (15–21 kelime).
+// Bu sayfaların kopyalarına, ana sayfa bölümünün yerine sayfaya özel kısa bir
+// giriş yazılır: H1 (sayfa başlığı), açıklama (src/pageMeta.js) ve uygulamanın
+// kendi metinleri (src/App.jsx T) ile iç linkler. Yeni bilgi yok; metinler
+// uygulamada zaten görünen cümlelerdir. React açılınca #root'u kendisi çizer.
+const PAGE_INTRO = {
+  en: {
+    animals: {
+      body: [
+        ['h2', 'Adopt a Pet'],
+        ['p', 'Browse rescued animals and submit an adoption application. A visit may be arranged before approval. We\'ll respond within 3–5 business days.'],
+        ['p', 'Post an animal — it can be up for adoption, foster, and/or help, all at once.'],
+      ],
+      links: [['/animals/foster', 'Foster an Animal'], ['/lost-found', 'Lost & Found'], ['/help', 'Report an Animal'], ['/about', 'About Paweero']],
+    },
+    'animals/foster': {
+      body: [
+        ['h2', 'What is fostering?'],
+        ['p', 'You temporarily care for an animal (2–8 weeks) while we find a permanent home.'],
+        ['p', 'Foster briefing: we\'ll brief you on care requirements.'],
+      ],
+      links: [['/animals', 'Adopt a Pet'], ['/lost-found', 'Lost & Found'], ['/help', 'Report an Animal'], ['/about', 'About Paweero']],
+    },
+    lostfound: {
+      body: [
+        ['p', 'Reuniting pets with their owners.'],
+        ['h2', 'I Lost My Pet'],
+        ['p', 'Create a lost pet report to help find them.'],
+        ['h2', 'I Found an Animal'],
+        ['p', 'Create a found report to reunite them with their family.'],
+        ['p', 'Post a listing whether you\'ve lost a pet or found one. Include a clear description and your contact details.'],
+      ],
+      links: [['/animals', 'Adopt & Foster'], ['/help', 'Report an Animal'], ['/about', 'About Paweero']],
+    },
+    help: {
+      body: [
+        ['p', 'Spotted an injured or abandoned animal? Report it and rescuers will be notified immediately.'],
+        ['p', 'This form is only for animals needing urgent rescue — injured, sick, or in immediate danger.'],
+      ],
+      links: [['/help/helped', 'Helped'], ['/lost-found', 'Report a lost or found pet instead'], ['/animals', 'Post for adoption/foster instead'], ['/about', 'About Paweero']],
+    },
+  },
+  tr: {
+    animals: {
+      body: [
+        ['h2', 'Hayvan Sahiplen'],
+        ['p', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder. Onaydan önce kısa bir ziyaret ayarlanabilir. 3–5 iş günü içinde yanıt alırsın.'],
+        ['p', 'Bir hayvan için ilan ver — aynı anda sahiplenme, geçici bakım ve/veya yardım için uygun olabilir.'],
+      ],
+      links: [['/animals/foster', 'Geçici Bakım Ver'], ['/lost-found', 'Kayıp & Bulunan'], ['/help', 'Hayvan Bildir'], ['/about', 'Paweero Hakkında']],
+    },
+    'animals/foster': {
+      body: [
+        ['h2', 'Geçici bakım nedir?'],
+        ['p', 'Kalıcı yuva bulana kadar 2–8 hafta boyunca hayvana geçici bakım verirsin.'],
+        ['p', 'Bakım brifingi: bakım gereksinimleri hakkında seni bilgilendireceğiz.'],
+      ],
+      links: [['/animals', 'Hayvan Sahiplen'], ['/lost-found', 'Kayıp & Bulunan'], ['/help', 'Hayvan Bildir'], ['/about', 'Paweero Hakkında']],
+    },
+    lostfound: {
+      body: [
+        ['p', 'Hayvanları sahipleriyle buluşturuyoruz.'],
+        ['h2', 'Hayvanımı Kaybettim'],
+        ['p', 'Hayvanını bulmana yardımcı olacak bir kayıp ilanı oluştur.'],
+        ['h2', 'Bir Hayvan Buldum'],
+        ['p', 'Ailesine kavuşması için bulunan hayvan ilanı oluştur.'],
+        ['p', 'Kayıp ilanı veya bulunan hayvan ilanı ver. Net bir açıklama ve iletişim bilgilerini ekle.'],
+      ],
+      links: [['/animals', 'Sahiplen & Bakım'], ['/help', 'Hayvan Bildir'], ['/about', 'Paweero Hakkında']],
+    },
+    help: {
+      body: [
+        ['p', 'Yaralı ya da terk edilmiş bir hayvan gördün mü? Bildir, kurtarma ekibi hemen haberdar edilsin.'],
+        ['p', 'Bu form sadece acil kurtarmaya ihtiyacı olan hayvanlar içindir — yaralı, hasta veya tehlikede olanlar.'],
+      ],
+      links: [['/help/helped', 'Yardım Edildi'], ['/lost-found', 'Bunun yerine kayıp/bulunan ilanı ver'], ['/animals', 'Bunun yerine sahiplenme/geçici bakım ilanı ver'], ['/about', 'Paweero Hakkında']],
+    },
+  },
+}
+const pageIntroHtml = (lang, id, meta) => {
+  const intro = PAGE_INTRO[lang][id]
+  if (!intro) return ''
+  const body = intro.body.map(([tag, text]) => `<${tag}>${escAttr(text)}</${tag}>`).join('')
+  const links = intro.links.map(([p, label]) => `<li><a href="/${lang}${p}">${escAttr(label)}</a></li>`).join('')
+  return `<section data-seo="page" style="font-family:sans-serif;padding:0 20px 16px">`
+    + `<h1>${escAttr(meta.title.split(' | ')[0])}</h1><p>${escAttr(meta.desc)}</p>${body}<ul>${links}</ul></section>`
+}
+
 function prerenderPlugin() {
   return {
     name: 'paweero-prerender',
@@ -233,7 +321,7 @@ function prerenderPlugin() {
             [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
             r.key === 'home'
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, HOME_SECTION[lang]]
-              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, ''],
+              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, pageIntroHtml(lang, r.key || r.sub, meta)],
           ]
           // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
           // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama
