@@ -147,14 +147,24 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
 // bölümü, H2 ara başlığıyla) ana sayfa kopyalarında o dilin metinleriyle
 // (src/App.jsx T: browseByGoal, adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
+// h1/intro/outro: uygulamanın hero metnine (T: heroH1, heroP) ve pageMeta'daki
+// ana sayfa açıklamasına dayanır; yeni bilgi eklemez.
 const HOME_GOALS = {
-  en: { h2: 'Browse by goal', items: [
+  en: {
+    h1: 'Paweero — a free platform for animal welfare',
+    intro: 'Paweero is a free animal welfare platform where you can adopt or foster a rescued animal, find a pet sitter, post a lost or found pet, or report an animal in distress. It brings rescuers, foster families, adopters and pet owners together in one place, in countries including Turkey, Cyprus, the UAE and the US.',
+    outro: 'Posting on Paweero is always free. Seen an animal that needs help right now? <a href="/en/help">Report it now</a>, or <a href="/en/about">learn more about Paweero</a>.',
+    h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { h2: 'Ne yapmak istiyorsun?', items: [
+  tr: {
+    h1: 'Paweero — hayvan refahı için ücretsiz platform',
+    intro: 'Paweero; kurtarılmış bir hayvanı sahiplenebileceğin ya da ona geçici bakım verebileceğin, bakıcı bulabileceğin, kayıp ya da bulunan bir hayvan için ilan verebileceğin ve tehlikedeki hayvanları bildirebileceğin ücretsiz bir hayvan refahı platformu. Kurtarıcıları, geçici bakım ailelerini, sahiplenenleri ve hayvan sahiplerini Türkiye, Kıbrıs, BAE ve ABD dahil pek çok ülkede tek bir yerde buluşturur.',
+    outro: 'Paweero\'da ilan vermek her zaman ücretsiz. Şu an yardıma ihtiyacı olan bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a> ya da <a href="/tr/about">Paweero hakkında daha fazla bilgi al</a>.',
+    h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
     ['/lost-found', 'Kayıp &amp; Bulunan', 'Kayıp ilanı ver ya da bulunan hayvanları görüntüle.'],
@@ -164,7 +174,7 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  return [lang, `<h2>${g.h2}</h2><ul>${items}</ul>`]
+  return [lang, `<h1>${g.h1}</h1><p>${g.intro}</p><h2>${g.h2}</h2><ul>${items}</ul><p>${g.outro}</p>`]
 }))
 
 const escAttr = (v) => String(v)
