@@ -231,9 +231,13 @@ function prerenderPlugin() {
             [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`],
             [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${desc}" />`],
             [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
+            // Alt sayfalarda ana sayfa bölümünün yerine sayfanın tek H1 başlığı
+            // yazılır (sayfa başlığının "| Paweero" öncesi). React açılınca
+            // #root'un içeriğini kendisi çizdiği için bu başlık da kaybolur.
             r.key === 'home'
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, HOME_SECTION[lang]]
-              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, ''],
+              : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/,
+                 `<h1 data-seo="h1" style="font-family:sans-serif;padding:0 20px;font-size:24px">${escAttr(meta.title.split(' | ')[0])}</h1>`],
           ]
           // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
           // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama
