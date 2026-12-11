@@ -185,6 +185,9 @@ function prerenderPlugin() {
           const url = SITE + path
           const title = escAttr(meta.title)
           const desc = escAttr(meta.desc)
+          // Ham HTML'de sayfanın konusunu söyleyen tek H1. Metin sayfa başlığının
+          // kendisi (sondaki " | Paweero" atılır); React açılınca #root'u yeniden çizer.
+          const h1 = title.replace(/ \| Paweero$/, '')
           // data-seo: uygulamanın applyHreflang'i bunları silip kendininkini yazar, kopya kalmaz.
           const hreflang = LANGS.map(l =>
             `<link rel="alternate" hreflang="${l}" href="${SITE}/${l}${r.path}" data-seo="hreflang" />`
@@ -207,6 +210,7 @@ function prerenderPlugin() {
             [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`],
             [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${desc}" />`],
             [/(?<=<nav data-seo="links"[^>]*>)[\s\S]*?(?=<\/nav>)/, NAV_LINKS[lang]],
+            [/<nav data-seo="links"/, `<h1 style="font-family:sans-serif;font-size:24px;margin:0;padding:16px 20px 0">${h1}</h1><nav data-seo="links"`],
           ]
           let html = template
           const missing = swaps.filter(([re]) => !re.test(html))
