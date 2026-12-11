@@ -39,6 +39,8 @@ const STATIC_ROUTES = [
   { path: '/help',             priority: '0.9', changefreq: 'hourly' },
   { path: '/help/helped',      priority: '0.6', changefreq: 'weekly' },
   { path: '/about',            priority: '0.7', changefreq: 'monthly' },
+  // Uygulamanın dışında duran tek dilli bilgi sayfası (public/en/animal-welfare-cyprus).
+  { path: '/animal-welfare-cyprus', priority: '0.6', changefreq: 'monthly', langs: ['en'] },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -91,10 +93,10 @@ function sitemapPlugin() {
 
       const entries = urls.flatMap(u => {
         const bare = u.path === '/' ? '' : u.path
-        return LANGS.map(l => `  <url>
+        // Tek dilli sayfanın karşı dil sürümü yok; hreflang yazılmaz.
+        return (u.langs || LANGS).map(l => `  <url>
     <loc>${SITE}/${l}${bare}</loc>
-${alts(bare)}
-    <lastmod>${u.lastmod}</lastmod>
+${u.langs ? '' : alts(bare) + '\n'}    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`)
@@ -153,7 +155,9 @@ const HOME_GOALS = {
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
-  ] },
+  ],
+    // Yalnızca İngilizce olan bilgi sayfası (public/en/animal-welfare-cyprus).
+    extra: ['/animal-welfare-cyprus', 'Animal Welfare in Cyprus', 'How Paweero helps animals across Cyprus, from Nicosia and Kyrenia to Limassol and Paphos.'] },
   tr: { h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
@@ -163,7 +167,7 @@ const HOME_GOALS = {
 }
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
-  const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
+  const items = g.items.concat(g.extra ? [g.extra] : []).map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
   return [lang, `<h2>${g.h2}</h2><ul>${items}</ul>`]
 }))
 
