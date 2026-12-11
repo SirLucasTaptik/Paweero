@@ -3808,7 +3808,7 @@ export default function App() {
             {/* Şerit her ülkeden ilan gösteriyor. Kendi bölgesindekileri görmek
                 isteyen, filtreyi kurcalamadan tek dokunuşla geçebilsin. */}
             <div className="sec-label sec-row">
-              <span>{t.recentlyAdded}</span>
+              <h2 style={{ font:"inherit", margin:0 }}>{t.recentlyAdded}</h2>
               <button className="sec-link" onClick={() => { setASub("adopt"); goTab("animals"); }}>
                 {lang==="tr" ? "Bölgendekileri gör" : "See your region"}
                 {(() => {
@@ -3824,7 +3824,7 @@ export default function App() {
             </div>
 
             <div className="divider" />
-            <div className="sec-label">{t.browseByGoal}</div>
+            <h2 className="sec-label">{t.browseByGoal}</h2>
             <div className="ql-list">
               {[
                 { icon:"🏡", title:t.adoptTitle,    desc:t.adoptDesc,    tab:"animals",   sub:() => setASub("adopt"),   color:"var(--amber)", bg:"rgba(212,134,43,0.12)" },
@@ -3845,10 +3845,10 @@ export default function App() {
             {adoptedCount > 0 && (
               <div id="adopted-sec">
                 <div className="divider" />
-                <div className="sec-label">
+                <h2 className="sec-label">
                   {lang==="tr" ? "Yuvasına kavuşanlar" : "They found a home"}
                   <span style={{ marginLeft:6, color:"var(--green)", fontWeight:700 }}>{adoptedCount}</span>
-                </div>
+                </h2>
                 <div className="mini-row">
                   {adoptedAnimals.map(a => (
                     <div key={a.id} className="mini-card" style={{ cursor:"default" }}>
