@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/:lang(tr|en)/:type(animals|lost-found|help)/:slug",
