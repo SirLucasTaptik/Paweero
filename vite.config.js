@@ -235,6 +235,19 @@ function prerenderPlugin() {
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, HOME_SECTION[lang]]
               : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/, ''],
           ]
+          // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
+          // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama
+          // açılınca bu etiketi bulup üzerine yazar, kopya kalmaz.
+          if (r.path) {
+            const crumbs = JSON.stringify({
+              '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+              itemListElement: [
+                { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: SITE + '/' },
+                { name: meta.title.split(' | ')[0], item: url },
+              ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+            }).replace(/</g, '\\u003c')
+            swaps.push([/<\/head>/, `  <script type="application/ld+json" data-seo="breadcrumb">${crumbs}</script>\n  </head>`])
+          }
           let html = template
           const missing = swaps.filter(([re]) => !re.test(html))
           if (missing.length) {
