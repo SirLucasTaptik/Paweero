@@ -63,6 +63,8 @@ function entries(rest, extra = "") {
 export default async function handler(req, res) {
   const parts = STATIC_PAGES.map(p =>
     entries(p.path, `<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>`));
+  // Dil öneki olmayan tek dilli statik sayfa (public/free-animal-tracker).
+  parts.push(`<url><loc>${SITE}/free-animal-tracker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
 
   for (const src of SOURCES) {
     try {
