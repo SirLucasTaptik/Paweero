@@ -148,14 +148,30 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
 // dilin metinleriyle (src/App.jsx T: recentlyAdded, browseAnimals, browseByGoal,
 // adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
+// h1/intro (src/App.jsx T: heroH1, heroP; ülkeler COUNTRIES) ve how/who/cta
+// (src/About.jsx: how, who) ana sayfanın JavaScript'siz HTML'ine tanıtım metni verir.
 const HOME_GOALS = {
-  en: { recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
+  en: {
+    h1: 'Paweero — a free platform for animal welfare',
+    intro: 'Adopt, foster, find a pet sitter, post a lost &amp; found, or report animals in distress — always free, for every animal. Paweero is available in Türkiye, Cyprus, Poland, the UAE, Qatar, Kuwait, Bahrain, Oman, Saudi Arabia and the US.',
+    howH2: 'How Paweero works',
+    how: 'Instead of scattered social media posts and lost messages, Paweero brings the rescue journey together in one place. Someone reports an animal that needs help, and people nearby can see the situation and offer help. Volunteers coordinate transportation, food, medical support or temporary care, and foster and adoption listings help the animal move toward a safe, permanent home.',
+    who: 'Paweero is for citizens, volunteers, foster families, adopters, veterinarians, shelters and rescue organizations.',
+    cta: ['/help', 'Report an animal in need', 'or', '/animals', 'find an animal to adopt or foster', '/about', 'Learn more about Paweero'],
+    recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
+  tr: {
+    h1: 'Paweero — hayvan refahı için ücretsiz platform',
+    intro: 'Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir — her zaman ücretsiz, her hayvan için. Paweero; Türkiye, Kıbrıs, Polonya, BAE, Katar, Kuveyt, Bahreyn, Umman, Suudi Arabistan ve ABD’de kullanılabilir.',
+    howH2: 'Paweero nasıl çalışır?',
+    how: 'Dağınık sosyal medya paylaşımları ve kaybolan mesajlar yerine Paweero, kurtarma yolculuğunu tek bir yerde topluyor. Biri yardıma ihtiyacı olan bir hayvanı bildirir, yakındaki insanlar durumu görür ve yardım teklif eder. Gönüllüler ulaşımı, mamayı, tıbbi desteği ya da geçici bakımı örgütler; geçici bakım ve sahiplendirme ilanları da hayvanı güvenli, kalıcı bir yuvaya yaklaştırır.',
+    who: 'Paweero; vatandaşlar, gönüllüler, geçici bakım aileleri, sahiplenenler, veteriner hekimler, barınaklar ve kurtarma kuruluşları için.',
+    cta: ['/help', 'Yardıma ihtiyacı olan bir hayvanı bildir', 'ya da', '/animals', 'sahiplenmek veya geçici bakım vermek için bir hayvan bul', '/about', 'Paweero hakkında daha fazlası'],
+    recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
     ['/lost-found', 'Kayıp &amp; Bulunan', 'Kayıp ilanı ver ya da bulunan hayvanları görüntüle.'],
@@ -165,7 +181,11 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`]
+  const [p1, l1, or, p2, l2, p3, l3] = g.cta
+  return [lang, `<h1>${g.h1}</h1><p>${g.intro}</p>`
+    + `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`
+    + `<h2>${g.howH2}</h2><p>${g.how}</p><p>${g.who}</p>`
+    + `<p><a href="/${lang}${p1}">${l1}</a> ${or} <a href="/${lang}${p2}">${l2}</a>. <a href="/${lang}${p3}">${l3}</a></p>`]
 }))
 
 const escAttr = (v) => String(v)
