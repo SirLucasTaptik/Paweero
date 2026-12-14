@@ -39,6 +39,8 @@ const STATIC_ROUTES = [
   { path: '/help',             priority: '0.9', changefreq: 'hourly' },
   { path: '/help/helped',      priority: '0.6', changefreq: 'weekly' },
   { path: '/about',            priority: '0.7', changefreq: 'monthly' },
+  // Yalnızca İngilizce, statik sayfa: public/en/animal-welfare-cyprus/index.html
+  { path: '/animal-welfare-cyprus', priority: '0.7', changefreq: 'monthly', langs: ['en'] },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -91,10 +93,9 @@ function sitemapPlugin() {
 
       const entries = urls.flatMap(u => {
         const bare = u.path === '/' ? '' : u.path
-        return LANGS.map(l => `  <url>
+        return (u.langs || LANGS).map(l => `  <url>
     <loc>${SITE}/${l}${bare}</loc>
-${alts(bare)}
-    <lastmod>${u.lastmod}</lastmod>
+${u.langs ? '' : alts(bare) + '\n'}    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`)
@@ -139,6 +140,8 @@ const NAV_LABELS = {
 const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   const other = LANGS.find(l => l !== lang)
   const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
+  // Statik, yalnızca İngilizce sayfa (public/en/animal-welfare-cyprus/index.html).
+  if (lang === 'en') links.push('<a href="/en/animal-welfare-cyprus">Animal Welfare Cyprus</a>')
   links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
   return [lang, links.join(' ')]
 }))

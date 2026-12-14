@@ -5085,6 +5085,7 @@ export default function App() {
       {tab !== "about" && (
         <div className="site-foot">
           <button className="site-foot-l" onClick={() => goTab("about")}>{aboutNavLabel(lang)}</button>
+          {" · "}<a className="site-foot-l" href="/en/animal-welfare-cyprus">Animal Welfare Cyprus</a>
         </div>
       )}
 
