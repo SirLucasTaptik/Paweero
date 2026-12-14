@@ -136,9 +136,12 @@ const NAV_LABELS = {
   en: ['Home', 'Adopt &amp; Foster', 'Foster', 'Lost &amp; Found', 'Report', 'Helped', 'About Paweero'],
   tr: ['Ana Sayfa', 'Sahiplen &amp; Bakım', 'Geçici Bakım', 'Kayıp &amp; Bulunan', 'Bildir', 'Yardım Edildi', 'Paweero Hakkında'],
 }
-const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
+const CONTACT_LABEL = { en: 'Contact', tr: 'İletişim' }
+const NAV_LINKS =Object.fromEntries(LANGS.map(lang => {
   const other = LANGS.find(l => l !== lang)
   const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
+  // İletişim: kurumsal sayfanın #contact bölümü (src/About.jsx footer etiketi).
+  links.push(`<a href="/${lang}/about#contact">${CONTACT_LABEL[lang]}</a>`)
   links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
   return [lang, links.join(' ')]
 }))
