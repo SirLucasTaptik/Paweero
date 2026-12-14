@@ -64,6 +64,9 @@ export default async function handler(req, res) {
   const parts = STATIC_PAGES.map(p =>
     entries(p.path, `<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>`));
 
+  // Yalnızca İngilizce olan sabit sayfa (public/en/cyprus-animal-welfare).
+  parts.push(`<url><loc>${SITE}/en/cyprus-animal-welfare</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`);
+
   for (const src of SOURCES) {
     try {
       const rows = await fetchRows(src);

@@ -41,6 +41,9 @@ const STATIC_ROUTES = [
   { path: '/about',            priority: '0.7', changefreq: 'monthly' },
 ]
 
+// Uygulamanın dışında, public/ altında düz HTML olarak duran tek dilli sayfalar.
+const EN_ONLY_PAGES = ['/en/cyprus-animal-welfare']
+
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
 // sitemap, uygulamanın göstermediği bir kaydı listeler ve o adres 404 döner —
 // Google'ın "sitemap'te ölü adres" olarak işaretlediği durum tam olarak budur.
@@ -99,6 +102,14 @@ ${alts(bare)}
     <priority>${u.priority}</priority>
   </url>`)
       })
+
+      // Yalnızca İngilizce olan sabit sayfalar (public/en/... altındaki düz HTML).
+      for (const path of EN_ONLY_PAGES) entries.push(`  <url>
+    <loc>${SITE}${path}</loc>
+    <lastmod>${BUILD_INFO.at.slice(0, 10)}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`)
 
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -165,7 +176,8 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`]
+  const extra = lang === 'en' ? '<p><a href="/en/cyprus-animal-welfare">Cyprus Animal Welfare</a></p>' : ''
+  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
 const escAttr = (v) => String(v)
