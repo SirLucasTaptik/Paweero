@@ -168,6 +168,56 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`]
 }))
 
+// İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
+// Metinler uygulamadaki mevcut metinlerden alınır (src/pageMeta.js açıklaması,
+// src/App.jsx T: findPet, postAdoptFosterTitle/Desc, fosterWhat/fosterNote,
+// lostFoundSub, postLostFoundNote ...) ve o sayfayla ilgili diğer sayfalara
+// link verilir. React açılınca #root'u kendisi çizdiği için bu metin kaybolur.
+const PAGE_INTRO = {
+  en: {
+    '/animals': [
+      '<p>Find a pet to adopt or foster.</p>',
+      '<h2>List an Animal</h2><p>Post an animal — it can be up for adoption, foster, and/or help, all at once.</p>',
+    ],
+    '/animals/foster': [
+      '<h2>What is fostering?</h2><p>You temporarily care for an animal (2–8 weeks) while we find a permanent home.</p>',
+    ],
+    '/lost-found': [
+      '<p>Reuniting pets with their owners.</p>',
+      '<h2>Post a Listing</h2><p>Post a listing whether you\'ve lost a pet or found one. Include a clear description and your contact details.</p>',
+    ],
+  },
+  tr: {
+    '/animals': [
+      '<p>Sahiplenmek veya geçici bakım için hayvan bul.</p>',
+      '<h2>Hayvan İlanı Ver</h2><p>Bir hayvan için ilan ver — aynı anda sahiplenme, geçici bakım ve/veya yardım için uygun olabilir.</p>',
+    ],
+    '/animals/foster': [
+      '<h2>Geçici bakım nedir?</h2><p>Kalıcı yuva bulana kadar 2–8 hafta boyunca hayvana geçici bakım verirsin.</p>',
+    ],
+    '/lost-found': [
+      '<p>Hayvanları sahipleriyle buluşturuyoruz.</p>',
+      '<h2>İlan Ver</h2><p>Kayıp ilanı veya bulunan hayvan ilanı ver. Net bir açıklama ve iletişim bilgilerini ekle.</p>',
+    ],
+  },
+}
+// Giriş metninin sonundaki ilgili sayfa linkleri (NAV_LABELS'taki etiketlerle).
+const INTRO_LINKS = {
+  '/animals':        ['/animals/foster', '/lost-found', '/help'],
+  '/animals/foster': ['/animals', '/lost-found', '/help'],
+  '/lost-found':     ['/help', '/animals', '/animals/foster'],
+}
+const INTRO_LINKS_TITLE = { en: 'Also on Paweero', tr: "Paweero'da ayrıca" }
+const pageIntro = (lang, path, desc) => {
+  const parts = PAGE_INTRO[lang][path]
+  if (!parts) return ''
+  const links = INTRO_LINKS[path].map(p => {
+    const i = PRERENDER_ROUTES.findIndex(r => r.path === p)
+    return `<li><a href="/${lang}${p}">${NAV_LABELS[lang][i]}</a></li>`
+  }).join('')
+  return `<section data-seo="intro" style="font-family:sans-serif;padding:0 20px 16px"><p>${desc}</p>${parts.join('')}<h2>${INTRO_LINKS_TITLE[lang]}</h2><ul>${links}</ul></section>`
+}
+
 const escAttr = (v) => String(v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -238,7 +288,7 @@ function prerenderPlugin() {
             r.key === 'home'
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, HOME_SECTION[lang]]
               : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/,
-                 `<h1 data-seo="h1" style="font-family:sans-serif;padding:0 20px;font-size:24px">${escAttr(meta.title.split(' | ')[0])}</h1>`],
+                 `<h1 data-seo="h1" style="font-family:sans-serif;padding:0 20px;font-size:24px">${escAttr(meta.title.split(' | ')[0])}</h1>${pageIntro(lang, r.path, desc)}`],
           ]
           // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
           // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama
