@@ -45,6 +45,7 @@ const STATIC_ROUTES = [
 // tek dilli). hreflang eşleri olmadığı için ayrı listelenir.
 const STANDALONE_PAGES = [
   { path: '/free-animal-tracker', priority: '0.6', changefreq: 'monthly' },
+  { path: '/cyprus-animal-welfare', priority: '0.6', changefreq: 'monthly' },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -178,7 +179,7 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
   // public/free-animal-tracker yalnızca İngilizce; linki de yalnızca İngilizce kopyada.
-  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p>' : ''
+  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/cyprus-animal-welfare">Cyprus animal welfare</a> — Report, adopt, foster and find lost pets across Cyprus.</p>' : ''
   return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
