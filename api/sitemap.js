@@ -63,8 +63,10 @@ function entries(rest, extra = "") {
 export default async function handler(req, res) {
   const parts = STATIC_PAGES.map(p =>
     entries(p.path, `<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>`));
-  // Dil öneki olmayan tek dilli statik sayfa (public/free-animal-tracker).
+  // Dil öneki olmayan tek dilli statik sayfalar (public/free-animal-tracker,
+  // public/free-animal-life-cycle-printables).
   parts.push(`<url><loc>${SITE}/free-animal-tracker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  parts.push(`<url><loc>${SITE}/free-animal-life-cycle-printables</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
 
   for (const src of SOURCES) {
     try {
