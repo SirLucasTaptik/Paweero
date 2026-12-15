@@ -41,6 +41,12 @@ const STATIC_ROUTES = [
   { path: '/about',            priority: '0.7', changefreq: 'monthly' },
 ]
 
+// Dil öneki olmayan, uygulamadan bağımsız statik sayfalar (public/ altında,
+// tek dilli). hreflang eşleri olmadığı için ayrı listelenir.
+const STANDALONE_PAGES = [
+  { path: '/free-animal-tracker', priority: '0.6', changefreq: 'monthly' },
+]
+
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
 // sitemap, uygulamanın göstermediği bir kaydı listeler ve o adres 404 döner —
 // Google'ın "sitemap'te ölü adres" olarak işaretlediği durum tam olarak budur.
@@ -104,6 +110,12 @@ ${alts(bare)}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.join('\n')}
+${STANDALONE_PAGES.map(p => `  <url>
+    <loc>${SITE}${p.path}</loc>
+    <lastmod>${BUILD_INFO.at.slice(0, 10)}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`).join('\n')}
 </urlset>
 `
       writeFileSync(resolve(process.cwd(), 'dist/sitemap.xml'), xml)
@@ -165,7 +177,9 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>`]
+  // public/free-animal-tracker yalnızca İngilizce; linki de yalnızca İngilizce kopyada.
+  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p>' : ''
+  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
 const escAttr = (v) => String(v)
