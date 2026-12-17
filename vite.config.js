@@ -162,13 +162,37 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
 // adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
 const HOME_GOALS = {
-  en: { recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
+  en: { h1: 'A free platform for animal welfare.',
+    lead: 'Adopt, foster, find a pet sitter, post a lost &amp; found, or report animals in distress — always free, for every animal.',
+    whatH2: 'Animal rescue, adoption and foster care in one place',
+    what: 'Paweero is a free animal help platform. Instead of scattered social media posts and lost messages, it brings rescue reports, adoption, foster care and lost and found pets together, so people who want to help can find each other faster. Animal lovers, pet owners, volunteers, foster families, adopters, veterinarians, shelters and rescue organizations can all take part. Paweero is used in Türkiye, Cyprus, Poland, the UAE, Qatar, Kuwait, Bahrain, Oman, Saudi Arabia and the United States.',
+    howH2: 'How a rescue moves forward', how: [
+      'Someone reports an injured, sick or abandoned animal.',
+      'People nearby see the report and offer help: transport, food, veterinary support or temporary care.',
+      'A foster family gives the animal a safe temporary home.',
+      'Adopters apply to give the animal a permanent home.',
+      'Helped animals stay visible, so everyone can see what the community has resolved.',
+    ],
+    cta: ['Spotted an animal that needs help?', 'Report it now', 'It is free and open to everyone.', 'Learn more about Paweero'],
+    recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
+  tr: { h1: 'Hayvan refahı için ücretsiz platform.',
+    lead: 'Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir — her zaman ücretsiz, her hayvan için.',
+    whatH2: 'Hayvan kurtarma, sahiplendirme ve geçici bakım tek yerde',
+    what: "Paweero ücretsiz bir hayvan yardım platformu. Dağınık sosyal medya paylaşımları ve kaybolan mesajlar yerine kurtarma bildirimlerini, sahiplendirmeyi, geçici bakımı ve kayıp-bulunan ilanlarını bir araya getirir; yardım etmek isteyenler birbirini daha hızlı bulur. Hayvanseverler, evcil hayvan sahipleri, gönüllüler, geçici bakım aileleri, sahiplenenler, veteriner hekimler, barınaklar ve kurtarma kuruluşları katılabilir. Paweero Türkiye, Kıbrıs, Polonya, BAE, Katar, Kuveyt, Bahreyn, Umman, Suudi Arabistan ve ABD'de kullanılıyor.",
+    howH2: 'Bir kurtarma nasıl ilerler?', how: [
+      'Biri yaralı, hasta ya da terk edilmiş bir hayvanı bildirir.',
+      'Yakındaki insanlar bildirimi görür ve yardım teklif eder: ulaşım, mama, veteriner desteği ya da geçici bakım.',
+      'Bir geçici bakım ailesi hayvana güvenli bir geçici yuva sunar.',
+      'Sahiplenmek isteyenler hayvana kalıcı bir yuva vermek için başvurur.',
+      'Yardım edilen hayvanlar görünür kalır; herkes topluluğun neleri çözdüğünü görebilir.',
+    ],
+    cta: ['Yardıma ihtiyacı olan bir hayvan mı gördün?', 'Hemen bildir', 'Ücretsiz ve herkese açık.', 'Paweero hakkında daha fazlası'],
+    recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
     ['/lost-found', 'Kayıp &amp; Bulunan', 'Kayıp ilanı ver ya da bulunan hayvanları görüntüle.'],
@@ -181,7 +205,15 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   // public/free-animal-tracker ve public/free-animal-life-cycle-printables yalnızca
   // İngilizce; linkleri de yalnızca İngilizce kopyada.
   const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p>' : ''
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
+  // Ana sayfanın ham HTML'inde çok az metin vardı: H1, kısa tanıtım ve
+  // "kurtarma nasıl ilerler" bölümü eklenir (src/App.jsx hero metni ve
+  // src/About.jsx içeriğindeki bilgilerle; ülkeler src/App.jsx COUNTRIES).
+  // index.html'deki İngilizce kopya bununla aynı kalmalı.
+  const intro = `<h1>${g.h1}</h1><p>${g.lead}</p><h2>${g.whatH2}</h2><p>${g.what}</p>`
+  const how = g.how.map(s => `<li>${s}</li>`).join('')
+  const [ctaQ, ctaLink, ctaNote, aboutLink] = g.cta
+  const outro = `<h2>${g.howH2}</h2><ol>${how}</ol><p>${ctaQ} <a href="/${lang}/help">${ctaLink}</a>. ${ctaNote} <a href="/${lang}/about">${aboutLink}</a>.</p>`
+  return [lang, `${intro}<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}${outro}`]
 }))
 
 // İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
