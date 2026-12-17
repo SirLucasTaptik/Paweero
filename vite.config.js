@@ -46,6 +46,7 @@ const STATIC_ROUTES = [
 const STANDALONE_PAGES = [
   { path: '/free-animal-tracker', priority: '0.6', changefreq: 'monthly' },
   { path: '/free-animal-life-cycle-printables', priority: '0.5', changefreq: 'monthly' },
+  { path: '/animal-rescue-cyprus', priority: '0.6', changefreq: 'monthly' },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -178,9 +179,9 @@ const HOME_GOALS = {
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
-  // public/free-animal-tracker ve public/free-animal-life-cycle-printables yalnızca
-  // İngilizce; linkleri de yalnızca İngilizce kopyada.
-  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p>' : ''
+  // public/free-animal-tracker, public/free-animal-life-cycle-printables ve
+  // public/animal-rescue-cyprus yalnızca İngilizce; linkleri de yalnızca İngilizce kopyada.
+  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/animal-rescue-cyprus">Animal rescue Cyprus</a> — Report, adopt, foster or find a lost pet across the island.</p>' : ''
   return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
