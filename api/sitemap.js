@@ -67,6 +67,7 @@ export default async function handler(req, res) {
   // public/free-animal-life-cycle-printables).
   parts.push(`<url><loc>${SITE}/free-animal-tracker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   parts.push(`<url><loc>${SITE}/free-animal-life-cycle-printables</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
+  parts.push(`<url><loc>${SITE}/free-animal-translator</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
 
   for (const src of SOURCES) {
     try {
