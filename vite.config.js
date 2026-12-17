@@ -187,33 +187,56 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
 // İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
 // Metinler uygulamadaki mevcut metinlerden alınır (src/pageMeta.js açıklaması,
 // src/App.jsx T: findPet, postAdoptFosterTitle/Desc, fosterWhat/fosterNote,
-// lostFoundSub, postLostFoundNote ...) ve o sayfayla ilgili diğer sayfalara
+// lostFoundSub, postLostFoundNote, appStep1-4, adoptionProfileNote,
+// postLostDesc, descLost/FoundPlaceholder ...) ve o sayfayla ilgili diğer sayfalara
 // link verilir. React açılınca #root'u kendisi çizdiği için bu metin kaybolur.
 const PAGE_INTRO = {
   en: {
     '/animals': [
       '<p>Find a pet to adopt or foster.</p>',
+      '<h2>How adoption works</h2><p>Open an animal\'s listing and choose Apply to Adopt. The adoption application asks about your home (home type, own or rent, outdoor space, children, household size), your experience with animals and why you want to adopt.</p>',
+      '<ol><li>Application received — your submission is in our system.</li><li>Team review — we assess your profile.</li><li>Decision emailed — you\'ll hear back within 3–5 days.</li><li>Home visit — a visit may be arranged before approval.</li></ol>',
+      '<h2>Create an Adoption Profile</h2><p>Tell pet owners about your home so they feel confident placing their animal with you.</p>',
       '<h2>List an Animal</h2><p>Post an animal — it can be up for adoption, foster, and/or help, all at once.</p>',
+      '<p><a href="/en/animals">Browse animals and apply to adopt</a> — Paweero is always free.</p>',
     ],
     '/animals/foster': [
       '<h2>What is fostering?</h2><p>You temporarily care for an animal (2–8 weeks) while we find a permanent home.</p>',
+      '<h2>How to apply to foster</h2><p>Choose an animal marked Foster and select Apply to Foster. In the foster application you share your experience with pets, when you are available, how long you can foster and whether you can provide the care the animal needs.</p>',
+      '<ol><li>Application received — your submission is in our system.</li><li>Team review — we assess your profile.</li><li>Decision emailed — you\'ll hear back within 3–5 days.</li><li>Foster briefing — we\'ll brief you on care requirements.</li></ol>',
+      '<p>Rescuers can mark a listing as available for foster, adoption or both, so a temporary home can be the first step toward a forever family.</p>',
+      '<p><a href="/en/animals/foster">See animals looking for foster care</a> and offer a temporary home today.</p>',
     ],
     '/lost-found': [
       '<p>Reuniting pets with their owners.</p>',
       '<h2>Post a Listing</h2><p>Post a listing whether you\'ve lost a pet or found one. Include a clear description and your contact details.</p>',
+      '<h2>I lost my pet</h2><p>Create a lost pet report to help the community find them. Mention distinctive features, the collar, and where and when your pet was last seen.</p>',
+      '<h2>I found an animal</h2><p>Post a found animal listing with a description of the animal, where you found it and its current status, to help reunite it with its family. When a pet is back home, the listing is marked Reunited.</p>',
+      '<p>Spotted an injured or abandoned animal? <a href="/en/help">Report it fast</a>.</p>',
     ],
   },
   tr: {
     '/animals': [
       '<p>Sahiplenmek veya geçici bakım için hayvan bul.</p>',
+      '<h2>Sahiplenme nasıl işler?</h2><p>Hayvanın ilanını aç ve Sahiplenme Başvurusu\'nu seç. Başvuruda evin (konut tipi, mülkiyet, dış alan, çocuk, kişi sayısı), hayvanlarla deneyimin ve bu hayvanı neden sahiplenmek istediğin sorulur.</p>',
+      '<ol><li>Başvuru alındı — başvurun sistemimizde.</li><li>Ekip incelemesi — profilini değerlendiriyoruz.</li><li>Karar e-postayla bildirilir — 3–5 iş günü içinde yanıt gönderilir.</li><li>Ev ziyareti — onaydan önce kısa bir ziyaret ayarlanabilir.</li></ol>',
+      '<h2>Sahiplenme Profili Oluştur</h2><p>Hayvan sahiplerine eviniz hakkında bilgi ver; hayvanlarını emanet etmek konusunda kendilerini güvende hissetsinler.</p>',
       '<h2>Hayvan İlanı Ver</h2><p>Bir hayvan için ilan ver — aynı anda sahiplenme, geçici bakım ve/veya yardım için uygun olabilir.</p>',
+      '<p><a href="/tr/animals">Hayvanlara göz at ve sahiplenme başvurusu gönder</a> — Paweero her zaman ücretsiz.</p>',
     ],
     '/animals/foster': [
       '<h2>Geçici bakım nedir?</h2><p>Kalıcı yuva bulana kadar 2–8 hafta boyunca hayvana geçici bakım verirsin.</p>',
+      '<h2>Geçici bakım başvurusu nasıl yapılır?</h2><p>Geçici Bakım etiketli bir hayvan seç ve Geçici Bakım Başvurusu\'nu gönder. Başvuruda hayvan deneyimini, ne zamandan itibaren uygun olduğunu, ne kadar süre bakabileceğini ve hayvanın ihtiyaç duyduğu bakımı üstlenip üstlenemeyeceğini paylaşırsın.</p>',
+      '<ol><li>Başvuru alındı — başvurun sistemimizde.</li><li>Ekip incelemesi — profilini değerlendiriyoruz.</li><li>Karar e-postayla bildirilir — 3–5 iş günü içinde yanıt gönderilir.</li><li>Bakım brifingi — bakım gereksinimleri hakkında seni bilgilendiririz.</li></ol>',
+      '<p>Kurtarıcılar bir ilanı geçici bakım, sahiplenme ya da ikisi için birden açabilir; böylece geçici bir yuva, kalıcı bir ailenin ilk adımı olabilir.</p>',
+      '<p><a href="/tr/animals/foster">Geçici bakım bekleyen hayvanlara göz at</a> ve bugün geçici bir yuva sun.</p>',
     ],
     '/lost-found': [
       '<p>Hayvanları sahipleriyle buluşturuyoruz.</p>',
       '<h2>İlan Ver</h2><p>Kayıp ilanı veya bulunan hayvan ilanı ver. Net bir açıklama ve iletişim bilgilerini ekle.</p>',
+      '<h2>Hayvanımı kaybettim</h2><p>Topluluğun onu bulmasına yardımcı olmak için bir kayıp ilanı oluştur. Belirgin özelliklerini, tasmasını, nerede ve ne zaman kaybolduğunu yaz.</p>',
+      '<h2>Bir hayvan buldum</h2><p>Hayvanın tanımını, nerede bulunduğunu ve şu anki durumunu yazarak bulunan hayvan ilanı ver; ailesine kavuşmasına yardımcı ol. Hayvan evine döndüğünde ilan Kavuştu olarak işaretlenir.</p>',
+      '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a>.</p>',
     ],
   },
 }
