@@ -177,13 +177,20 @@ const HOME_GOALS = {
     ['/help', 'Hayvan Bildir', 'Yaralı ya da terk edilmiş bir hayvan mı gördün? Hemen bildir.'],
   ] },
 }
+// Ana sayfa bölümünün başındaki H1 ve tanıtım metni (src/App.jsx T: heroH1,
+// heroP; src/About.jsx; ülkeler src/App.jsx COUNTRIES). index.html'deki
+// İngilizce kopyası ile aynı kalmalı.
+const HOME_INTRO = {
+  en: '<h1>Paweero — a free platform for animal welfare</h1><p>Adopt, foster, find a pet sitter, post a lost &amp; found, or report animals in distress — always free, for every animal.</p><p>Paweero is a free animal rescue and welfare platform for Turkey, Cyprus, the UAE, Qatar, Kuwait, Bahrain, Oman, Saudi Arabia, Poland and the US. It brings animal lovers, rescuers, volunteers, foster families, adopters, veterinarians and shelters together in one place, so helping an animal in need no longer depends on a scattered social media post.</p><h2>How Paweero helps an animal</h2><p>When you spot an injured, sick or abandoned animal, you can <a href="/en/help">report it</a> in a few steps. People nearby see the case and can offer help with transport, food, veterinary support or temporary care. A rescued animal can then be listed for <a href="/en/animals/foster">foster care</a> or <a href="/en/animals">adoption</a>, so a temporary home can become the first step toward a forever family. Lost a pet or found one? A <a href="/en/lost-found">lost and found listing</a> helps reunite animals with their families.</p><p>Every listing and every report on Paweero is free. <a href="/en/about">Learn more about Paweero</a>, or <a href="/en/help">report an animal in need</a> today.</p>',
+  tr: '<h1>Paweero — hayvan refahı için ücretsiz platform</h1><p>Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir — her zaman ücretsiz, her hayvan için.</p><p>Paweero; Türkiye, Kıbrıs, BAE, Katar, Kuveyt, Bahreyn, Umman, Suudi Arabistan, Polonya ve ABD\'de kullanılan ücretsiz bir hayvan kurtarma ve refah platformu. Hayvanseverleri, kurtarıcıları, gönüllüleri, geçici bakım ailelerini, sahiplenenleri, veteriner hekimleri ve barınakları tek bir yerde buluşturur; böylece yardıma ihtiyacı olan bir hayvanın kaderi dağınık bir sosyal medya paylaşımına kalmaz.</p><h2>Paweero bir hayvana nasıl yardım eder?</h2><p>Yaralı, hasta ya da terk edilmiş bir hayvan gördüğünde birkaç adımda <a href="/tr/help">bildirebilirsin</a>. Yakındaki insanlar durumu görür; ulaşım, mama, veteriner desteği ya da geçici bakım için yardım teklif edebilir. Kurtarılan hayvan daha sonra <a href="/tr/animals/foster">geçici bakım</a> ya da <a href="/tr/animals">sahiplendirme</a> için ilana çıkabilir; böylece geçici bir yuva, kalıcı bir ailenin ilk adımı olur. Hayvanını mı kaybettin, ya da bir hayvan mı buldun? <a href="/tr/lost-found">Kayıp ve bulunan ilanı</a>, hayvanları aileleriyle buluşturmaya yardımcı olur.</p><p>Paweero\'daki her ilan ve her bildirim ücretsiz. <a href="/tr/about">Paweero hakkında daha fazlasını öğren</a> ya da bugün <a href="/tr/help">yardıma ihtiyacı olan bir hayvanı bildir</a>.</p>',
+}
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
   // public/free-animal-tracker ve public/free-animal-life-cycle-printables yalnızca
   // İngilizce; linkleri de yalnızca İngilizce kopyada.
   const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/free-animal-tracking-app">Free animal tracking app</a> — Add Paweero to your phone and follow rescue cases.</p><p><a href="/animal-rescue-cyprus">Animal rescue in Cyprus</a> — Report, adopt, foster and find lost pets across North and South Cyprus.</p>' : ''
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
+  return [lang, `${HOME_INTRO[lang]}<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
 // İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
