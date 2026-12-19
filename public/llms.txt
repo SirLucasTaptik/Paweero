@@ -1,0 +1,18 @@
+# Paweero
+
+> Free animal welfare platform for Turkey, Cyprus, the Gulf states and the US. Adopt, foster, find a pet sitter, post a lost & found, or report animals in distress.
+
+## Pages
+
+- [Paweero — Ücretsiz Hayvan Refahı Platformu](https://paweero.com/tr): Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir. Türkiye, Kıbrıs, BAE ve ABD dahil 10 ülkede ücretsiz.
+- [Paweero — Free Animal Welfare Platform](https://paweero.com/en): Adopt, foster, find a pet sitter, post a lost & found, or report animals in distress. Free across 10 countries including Turkey, Cyprus, the UAE and the US.
+- [Free Animal Tracker | Paweero](https://paweero.com/free-animal-tracker): Follow lost and found pets, rescue reports and animals waiting for a home with Paweero, a free animal tracker for the community. No GPS device needed.
+- [Free Animal Life Cycle Printables | Paweero](https://paweero.com/free-animal-life-cycle-printables): Print free animal life cycle worksheets for the butterfly, frog, chicken and cat or dog, with label-and-draw activities for kids at home or in class.
+- [Free Animal Tracking App | Paweero](https://paweero.com/free-animal-tracking-app): Paweero is a free animal tracking app you can add to your phone's home screen to follow lost pets, rescue reports and animals needing a home.
+- [Animal Rescue Cyprus | Paweero](https://paweero.com/animal-rescue-cyprus): Animal rescue in Cyprus with Paweero: report an animal in distress, post a lost or found pet, adopt or foster across North and South Cyprus. Always free.
+- [Sahiplen ya da Geçici Bakım Ver | Paweero](https://paweero.com/tr/animals): Sahiplenilmeyi veya geçici bakımı bekleyen hayvanlara göz at. 10 ülkeden ücretsiz ilanlar.
+- [Adopt or Foster an Animal | Paweero](https://paweero.com/en/animals): Browse animals waiting for adoption or foster care. Free listings from rescuers and shelters in 10 countries.
+- [Geçici Bakım Ver | Paweero](https://paweero.com/tr/animals/foster): İhtiyacı olan bir hayvana geçici yuva ol. 10 ülkede geçici bakım bekleyen hayvanlara göz at.
+- [Foster an Animal | Paweero](https://paweero.com/en/animals/foster): Offer a temporary home to an animal in need. Browse animals looking for foster care across 10 countries.
+- [Kayıp ve Bulunan Hayvanlar | Paweero](https://paweero.com/tr/lost-found): Kaybolan hayvanını bildir ya da bulduğun bir hayvanı paylaş. 10 ülkede ücretsiz kayıp ilanları.
+- [Lost & Found Pets | Paweero](https://paweero.com/en/lost-found): Report a lost pet or an animal you have found. Free lost and found listings across 10 countries.
