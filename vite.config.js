@@ -162,17 +162,17 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
 
 // index.html'deki <section data-seo="home"> (ana sayfanın "Recently added" ve
 // "Browse by goal" bölümleri, H2 ara başlıklarıyla) ana sayfa kopyalarında o
-// dilin metinleriyle (src/App.jsx T: recentlyAdded, browseAnimals, browseByGoal,
+// dilin metinleriyle (src/App.jsx T: heroH1/heroH1Em, recentlyAdded, browseAnimals, browseByGoal,
 // adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
 const HOME_GOALS = {
-  en: { recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
+  en: { h1: 'A free platform for animal welfare.', recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
     ['/animals/foster', 'Foster an Animal', 'Provide a temporary home for an animal in need.'],
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
+  tr: { h1: 'Hayvan refahı için ücretsiz platform.', recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],
     ['/animals/foster', 'Geçici Bakım Ver', 'İhtiyacı olan bir hayvana geçici bir yuva sun.'],
     ['/lost-found', 'Kayıp &amp; Bulunan', 'Kayıp ilanı ver ya da bulunan hayvanları görüntüle.'],
@@ -185,7 +185,7 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   // public/free-animal-tracker ve public/free-animal-life-cycle-printables yalnızca
   // İngilizce; linkleri de yalnızca İngilizce kopyada.
   const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/free-animal-tracking-app">Free animal tracking app</a> — Add Paweero to your phone and follow rescue cases.</p><p><a href="/animal-rescue-cyprus">Animal rescue in Cyprus</a> — Report, adopt, foster and find lost pets across North and South Cyprus.</p>' : ''
-  return [lang, `<h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
+  return [lang, `<h1>${g.h1}</h1><h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}`]
 }))
 
 // İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
