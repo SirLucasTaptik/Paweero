@@ -40,12 +40,25 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Paweero",
-        "url": "https://paweero.com/",
-        "logo": "https://uyuqcpttdbejaakbwzyl.supabase.co/storage/v1/object/public/pawero-photos/banner/hero-p.png",
-        "description": "Free animal welfare platform across Turkey, Cyprus, the Middle East and the United States.",
-        "areaServed": ["TR", "CY", "AE", "QA", "KW", "BH", "OM", "SA", "US"]
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://paweero.com/#organization",
+            "name": "Paweero",
+            "url": "https://paweero.com/",
+            "logo": "https://uyuqcpttdbejaakbwzyl.supabase.co/storage/v1/object/public/pawero-photos/banner/hero-p.png",
+            "description": "Free animal welfare platform across Turkey, Cyprus, the Middle East and the United States.",
+            "areaServed": ["TR", "CY", "AE", "QA", "KW", "BH", "OM", "SA", "US"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://paweero.com/#website",
+            "name": "Paweero",
+            "url": "https://paweero.com/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://paweero.com/#organization" }
+          }
+        ]
       }
     </script>
     <!-- Google Analytics 4 (Paweero web akışı). Tek sayfalı uygulamada sayfa
