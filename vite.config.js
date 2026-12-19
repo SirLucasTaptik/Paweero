@@ -216,7 +216,21 @@ const PAGE_INTRO = {
       '<h2>Post a Listing</h2><p>Post a listing whether you\'ve lost a pet or found one. Include a clear description and your contact details.</p>',
       '<h2>I lost my pet</h2><p>Create a lost pet report to help the community find them. Mention distinctive features, the collar, and where and when your pet was last seen.</p>',
       '<h2>I found an animal</h2><p>Post a found animal listing with a description of the animal, where you found it and its current status, to help reunite it with its family. When a pet is back home, the listing is marked Reunited.</p>',
+      '<h2>What to include in a listing</h2><p>A listing asks for the pet\'s name, species, breed and colour, the city and area or neighbourhood, your phone number or email, and a description. If you lost your pet, you can also add a reward (optional).</p>',
       '<p>Spotted an injured or abandoned animal? <a href="/en/help">Report it fast</a>.</p>',
+    ],
+    '/help': [
+      '<p>Spotted an injured or abandoned animal? Report it and rescuers will be notified immediately.</p>',
+      '<h2>When to submit a report</h2><p>This form is only for animals needing urgent rescue — injured, sick, or in immediate danger. Not an emergency? <a href="/en/animals">Post for adoption or foster instead</a>, or <a href="/en/lost-found">report a lost or found pet instead</a>.</p>',
+      '<h2>How to submit a report</h2><ol><li>Choose Submit a New Report.</li><li>Select the animal type and describe the situation.</li><li>Add a title and the location of the animal.</li><li>Upload a photo if you can (JPG or PNG, up to 10 MB).</li></ol><p>When the report is submitted, responders are notified.</p>',
+      '<h2>How volunteers respond</h2><p>Active reports show animals still needing help. A volunteer selects I can help and chooses when they expect to arrive, so everyone can see that help is on the way.</p>',
+      '<p>You can also report by phone: Turkey 156 (Jandarma) · KKTC 0392 444 0 156 · UAE 800 ADDA (2332).</p>',
+      '<p><a href="/en/help">See active reports or submit a new report</a> — free and open to everyone.</p>',
+    ],
+    '/help/helped': [
+      '<h2>How a report is marked as helped</h2><p>After reaching the animal, the volunteer uploads a current photo of it. The photo must show the animal\'s current condition so the reporter and our team can confirm the rescue; a report cannot be marked as helped without it.</p>',
+      '<h2>Other ways to support animals</h2><p>On animal listings you can choose Offer Help and support in another way: financial support, transport, temporary shelter, medical assistance, or food and supplies.</p>',
+      '<p>Spotted an animal in distress that is not listed yet? <a href="/en/help">Submit a new report</a> so volunteers can respond.</p>',
     ],
   },
   tr: {
@@ -240,7 +254,21 @@ const PAGE_INTRO = {
       '<h2>İlan Ver</h2><p>Kayıp ilanı veya bulunan hayvan ilanı ver. Net bir açıklama ve iletişim bilgilerini ekle.</p>',
       '<h2>Hayvanımı kaybettim</h2><p>Topluluğun onu bulmasına yardımcı olmak için bir kayıp ilanı oluştur. Belirgin özelliklerini, tasmasını, nerede ve ne zaman kaybolduğunu yaz.</p>',
       '<h2>Bir hayvan buldum</h2><p>Hayvanın tanımını, nerede bulunduğunu ve şu anki durumunu yazarak bulunan hayvan ilanı ver; ailesine kavuşmasına yardımcı ol. Hayvan evine döndüğünde ilan Kavuştu olarak işaretlenir.</p>',
+      '<h2>İlana neler yazılır?</h2><p>İlanda hayvanın adı, türü, ırkı ve rengi, şehir ile semt ya da mahalle, telefon numaran veya e-postan ve bir açıklama istenir. Hayvanını kaybettiysen isteğe bağlı olarak ödül de ekleyebilirsin.</p>',
       '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a>.</p>',
+    ],
+    '/help': [
+      '<p>Yaralı ya da terk edilmiş bir hayvan gördün mü? Bildir, kurtarma ekibi hemen haberdar edilsin.</p>',
+      '<h2>Ne zaman bildirim gönderilir?</h2><p>Bu form sadece acil kurtarmaya ihtiyacı olan hayvanlar içindir — yaralı, hasta veya tehlikede olanlar. Acil bir durum değil mi? <a href="/tr/animals">Bunun yerine sahiplenme ya da geçici bakım ilanı ver</a> veya <a href="/tr/lost-found">kayıp/bulunan ilanı ver</a>.</p>',
+      '<h2>Bildirim nasıl gönderilir?</h2><ol><li>Yeni Bildirim Gönder\'i seç.</li><li>Hayvan türünü seç ve durumu anlat.</li><li>Bir başlık ve hayvanın konumunu ekle.</li><li>Mümkünse bir fotoğraf yükle (JPG veya PNG, en fazla 10 MB).</li></ol><p>Bildirim gönderildiğinde kurtarma ekibi haberdar edilir.</p>',
+      '<h2>Gönüllüler nasıl yanıt verir?</h2><p>Aktif bildirimler hâlâ yardım bekleyen hayvanları gösterir. Bir gönüllü Yardım edebilirim\'i seçip ne zaman ulaşabileceğini belirtir; böylece herkes yardımın yolda olduğunu görür.</p>',
+      '<p>Telefonla da bildirebilirsin: Türkiye 156 (Jandarma) · KKTC 0392 444 0 156 · BAE 800 ADDA (2332).</p>',
+      '<p><a href="/tr/help">Aktif bildirimleri gör ya da yeni bildirim gönder</a> — ücretsiz ve herkese açık.</p>',
+    ],
+    '/help/helped': [
+      '<h2>Bir bildirim nasıl yardım edildi olarak işaretlenir?</h2><p>Hayvana ulaşan gönüllü, onun güncel bir fotoğrafını yükler. Fotoğraf, bildireni ve ekibimizi kurtarmadan emin kılmak için hayvanın mevcut durumunu göstermelidir; fotoğraf olmadan bildirim yardım edildi olarak işaretlenemez.</p>',
+      '<h2>Hayvanlara başka nasıl destek olunur?</h2><p>Hayvan ilanlarında Yardım Teklif Et\'i seçerek başka bir şekilde destek olabilirsin: maddi destek, ulaşım, geçici barınak, tıbbi yardım ya da mama ve malzeme.</p>',
+      '<p>Henüz listelenmemiş tehlikedeki bir hayvan mı gördün? <a href="/tr/help">Yeni bildirim gönder</a>, gönüllüler yanıt verebilsin.</p>',
     ],
   },
 }
@@ -249,6 +277,8 @@ const INTRO_LINKS = {
   '/animals':        ['/animals/foster', '/lost-found', '/help'],
   '/animals/foster': ['/animals', '/lost-found', '/help'],
   '/lost-found':     ['/help', '/animals', '/animals/foster'],
+  '/help':           ['/help/helped', '/lost-found', '/animals'],
+  '/help/helped':    ['/help', '/animals', '/animals/foster'],
 }
 const INTRO_LINKS_TITLE = { en: 'Also on Paweero', tr: "Paweero'da ayrıca" }
 const pageIntro = (lang, path, desc) => {
