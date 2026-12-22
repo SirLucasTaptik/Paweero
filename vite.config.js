@@ -156,6 +156,8 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
   // Hakkında sayfasının iletişim bölümü (src/About.jsx #contact, footer etiketi "Contact"/"İletişim").
   links.push(`<a href="/${lang}/about#contact">${lang === 'tr' ? 'İletişim' : 'Contact'}</a>`)
+  // Telefon src/About.jsx ABOUT_CONFIG.phone / phoneHref ile aynı; orası değişirse burası da.
+  links.push(`<a href="tel:+971581033420">+971 58 103 3420</a>`)
   links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
   return [lang, links.join(' ')]
 }))
