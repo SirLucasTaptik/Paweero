@@ -48,6 +48,7 @@ const STANDALONE_PAGES = [
   { path: '/free-animal-life-cycle-printables', priority: '0.5', changefreq: 'monthly' },
   { path: '/free-animal-tracking-app', priority: '0.6', changefreq: 'monthly' },
   { path: '/animal-rescue-cyprus', priority: '0.6', changefreq: 'monthly' },
+  { path: '/contact', priority: '0.5', changefreq: 'monthly' },
 ]
 
 // Filtreler uygulamanın loadFromDB() sorgularıyla birebir aynı olmalı. Aksi hâlde
@@ -154,8 +155,8 @@ const NAV_LABELS = {
 const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
   const other = LANGS.find(l => l !== lang)
   const links = PRERENDER_ROUTES.map((r, i) => `<a href="/${lang}${r.path}">${NAV_LABELS[lang][i]}</a>`)
-  // Hakkında sayfasının iletişim bölümü (src/About.jsx #contact, footer etiketi "Contact"/"İletişim").
-  links.push(`<a href="/${lang}/about#contact">${lang === 'tr' ? 'İletişim' : 'Contact'}</a>`)
+  // İletişim sayfası (public/contact, yalnızca İngilizce; telefon ve Instagram src/About.jsx ABOUT_CONFIG ile aynı).
+  links.push(`<a href="/contact">${lang === 'tr' ? 'İletişim' : 'Contact'}</a>`)
   // Telefon src/About.jsx ABOUT_CONFIG.phone / phoneHref ile aynı; orası değişirse burası da.
   links.push(`<a href="tel:+971581033420">+971 58 103 3420</a>`)
   links.push(`<a href="/${other}" hreflang="${other}">${other.toUpperCase()}</a>`)
