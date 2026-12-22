@@ -205,6 +205,19 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/free-animal-tracking-app">Free animal tracking app</a> — Add Paweero to your phone and follow rescue cases.</p><p><a href="/animal-rescue-cyprus">Animal rescue in Cyprus</a> — Report, adopt, foster and find lost pets across North and South Cyprus.</p>' : ''
   return [lang, `<h1>${g.h1}</h1><p>${g.lead}</p><h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}${HOME_ABOUT[lang]}`]
 }))
+// Ana sayfa bölümünde soru biçimindeki H2 başlıkları ("Paweero nasıl çalışır?"
+// ...) ve hemen altındaki paragraf, sayfada görünen metnin aynısıyla FAQPage
+// yapısal verisine çevrilir. Metin HOME_ABOUT'tan okunduğu için ikisi hep aynı
+// kalır; en az 2 soru-cevap yoksa (ör. İngilizce kopya) etiket yazılmaz.
+const plainText = (h) => h.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim()
+const HOME_FAQ = Object.fromEntries(LANGS.map(lang => {
+  const qa = [...HOME_ABOUT[lang].matchAll(/<h2>([^<]*\?)<\/h2><p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: plainText(q), acceptedAnswer: { '@type': 'Answer', text: plainText(a) } }))
+  if (qa.length < 2) return [lang, '']
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: qa })
+    .replace(/</g, '\\u003c')
+  return [lang, `  <script type="application/ld+json" data-seo="faq">${json}</script>\n  </head>`]
+}))
 
 // İnce içerikli alt sayfaların ilk HTML'inde H1'in altına yazılan kısa giriş.
 // Metinler uygulamadaki mevcut metinlerden alınır (src/pageMeta.js açıklaması,
@@ -394,6 +407,7 @@ function prerenderPlugin() {
             }).replace(/</g, '\\u003c')
             swaps.push([/<\/head>/, `  <script type="application/ld+json" data-seo="breadcrumb">${crumbs}</script>\n  </head>`])
           }
+          if (r.key === 'home' && HOME_FAQ[lang]) swaps.push([/<\/head>/, HOME_FAQ[lang]])
           let html = template
           const missing = swaps.filter(([re]) => !re.test(html))
           if (missing.length) {
