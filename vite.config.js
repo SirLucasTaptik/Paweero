@@ -169,7 +169,7 @@ const NAV_LINKS = Object.fromEntries(LANGS.map(lang => {
 // adoptTitle/adoptDesc ...) yeniden yazılır,
 // diğer sayfaların kopyalarından silinir.
 const HOME_GOALS = {
-  en: { h1: 'A free platform for animal welfare.',
+  en: { h1: 'A free animal welfare platform for Turkey, Cyprus &amp; the Gulf.',
     lead: 'Adopt, foster, find a pet sitter, post a lost &amp; found, or report animals in distress — always free, for every animal.',
     recent: 'Recently added', browse: 'Browse Animals', h2: 'Browse by goal', items: [
     ['/animals', 'Adopt a Pet', 'Browse rescued animals and submit an adoption application.'],
@@ -177,7 +177,7 @@ const HOME_GOALS = {
     ['/lost-found', 'Lost &amp; Found', 'Report a lost pet or view found animals.'],
     ['/help', 'Report an Animal', 'Spotted an injured or abandoned animal? Report it fast.'],
   ] },
-  tr: { h1: 'Hayvan refahı için ücretsiz platform.',
+  tr: { h1: 'Türkiye, Kıbrıs ve Körfez için ücretsiz hayvan refahı platformu.',
     lead: 'Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir — her zaman ücretsiz, her hayvan için.',
     recent: 'Son eklenenler', browse: 'Hayvanlara Göz At', h2: 'Ne yapmak istiyorsun?', items: [
     ['/animals', 'Hayvan Sahiplen', 'Kurtarılmış hayvanlara göz at ve sahiplenme başvurusu gönder.'],

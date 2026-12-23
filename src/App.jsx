@@ -1165,7 +1165,7 @@ const T = {
     taSuccessDesc:"Your response has been sent to the poster. They'll reach out to you directly.",
     taSuccessFor:"You registered interest for:",
     // hero
-    heroH1:"A free platform for", heroH1Em:"animal welfare.",
+    heroH1:"A free animal welfare platform", heroH1Em:"for Turkey, Cyprus & the Gulf.",
     heroP:"Adopt, foster, find a pet sitter, post a lost & found, or report animals in distress — always free, for every animal.",
     browseAnimals:"Browse Animals", postAnimal:"Post an Animal", reportAnimal:"Report Animal in Need", shareWA:"Share on WhatsApp", shareIG:"Share on Instagram",
     // stats
@@ -1382,7 +1382,7 @@ const T = {
     taSuccessDesc:"Yanıtın ilan sahibine iletildi. Seninle doğrudan iletişime geçecekler.",
     taSuccessFor:"Şunlar için ilgini kaydettik:",
     // hero
-    heroH1:"Hayvan refahı için", heroH1Em:"ücretsiz platform.",
+    heroH1:"Türkiye, Kıbrıs ve Körfez için", heroH1Em:"ücretsiz hayvan refahı platformu.",
     heroP:"Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir — her zaman ücretsiz, her hayvan için.",
     browseAnimals:"Hayvanlara Göz At", postAnimal:"Hayvan İlanı Ver", reportAnimal:"Tehlikedeki Hayvan Bildir", shareWA:"WhatsApp'ta Paylaş", shareIG:"Instagram'da Paylaş",
     // istatistikler
