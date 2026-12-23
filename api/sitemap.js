@@ -70,6 +70,7 @@ export default async function handler(req, res) {
   parts.push(`<url><loc>${SITE}/free-animal-tracking-app</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   parts.push(`<url><loc>${SITE}/animal-rescue-cyprus</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   parts.push(`<url><loc>${SITE}/adopt-a-cyprus-cat</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  parts.push(`<url><loc>${SITE}/animal-care-cyprus</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   parts.push(`<url><loc>${SITE}/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
 
   for (const src of SOURCES) {
