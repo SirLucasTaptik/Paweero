@@ -48,6 +48,7 @@ const STANDALONE_PAGES = [
   { path: '/free-animal-life-cycle-printables', priority: '0.5', changefreq: 'monthly' },
   { path: '/free-animal-tracking-app', priority: '0.6', changefreq: 'monthly' },
   { path: '/animal-rescue-cyprus', priority: '0.6', changefreq: 'monthly' },
+  { path: '/animal-welfare-turkey', priority: '0.6', changefreq: 'monthly' },
   { path: '/contact', priority: '0.5', changefreq: 'monthly' },
 ]
 
@@ -205,7 +206,7 @@ const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const items = g.items.map(([p, title, desc]) => `<li><a href="/${lang}${p}">${title}</a> — ${desc}</li>`).join('')
   // public/free-animal-tracker ve public/free-animal-life-cycle-printables yalnızca
   // İngilizce; linkleri de yalnızca İngilizce kopyada.
-  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/free-animal-tracking-app">Free animal tracking app</a> — Add Paweero to your phone and follow rescue cases.</p><p><a href="/animal-rescue-cyprus">Animal rescue in Cyprus</a> — Report, adopt, foster and find lost pets across North and South Cyprus.</p>' : ''
+  const extra = lang === 'en' ? '<p><a href="/free-animal-tracker">Free animal tracker</a> — Follow lost and found pets and rescue reports.</p><p><a href="/free-animal-life-cycle-printables">Free animal life cycle printables</a> — Worksheets for kids to label and draw.</p><p><a href="/free-animal-tracking-app">Free animal tracking app</a> — Add Paweero to your phone and follow rescue cases.</p><p><a href="/animal-rescue-cyprus">Animal rescue in Cyprus</a> — Report, adopt, foster and find lost pets across North and South Cyprus.</p><p><a href="/animal-welfare-turkey">Animal welfare in Turkey</a> — Report, adopt, foster and find lost pets in any province of Turkey.</p>' : ''
   return [lang, `<h1>${g.h1}</h1><p>${g.lead}</p><h2>${g.recent}</h2><p><a href="/${lang}/animals">${g.browse}</a></p><h2>${g.h2}</h2><ul>${items}</ul>${extra}${HOME_ABOUT[lang]}`]
 }))
 // Ana sayfa bölümünde soru biçimindeki H2 başlıkları ("Paweero nasıl çalışır?"
