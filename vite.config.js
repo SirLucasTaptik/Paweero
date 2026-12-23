@@ -198,7 +198,8 @@ const HOME_ABOUT = {
   tr: '<h2>Paweero nasıl çalışır?</h2><p>Biri yardıma ihtiyacı olan bir hayvanı bildirdiğinde yakındaki insanlar durumu görüp yardım teklif edebilir. Gönüllüler ulaşım, mama, tıbbi destek ya da geçici bakımı organize eder; hayvan gerekli veteriner ya da geçici bakımı alır, geçici bakım ve sahiplenme ilanları da onun güvenli, kalıcı bir yuvaya ulaşmasına yardımcı olur.</p>'
     + '<h2>Paweero kimler için?</h2><p>Paweero; yardıma ihtiyacı olan bir hayvan gören hayvanseverleri, zamanını, aracını ya da imkânlarını sunabilen gönüllüleri, geçici bakım ailelerini, sahiplenenleri, veteriner hekimleri, barınakları ve kurtarma kuruluşlarını bir araya getirir. Kurtarıcılar bir hayvanı aynı anda sahiplenme, geçici bakım ve yardım için ilana koyabilir.</p>'
     + '<h2>Paweero nerede?</h2><p>Paweero; Türkiye, Kıbrıs, Polonya, Birleşik Arap Emirlikleri, Katar, Kuveyt, Bahreyn, Umman, Suudi Arabistan ve ABD\'de ücretsiz kullanılabilir. <a href="/tr/about">Paweero ve misyonu hakkında daha fazla bilgi al</a>.</p>'
-    + '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a> ya da <a href="/tr/animals">yuva bekleyen hayvanlara göz at</a>.</p>',
+    + '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a> ya da <a href="/tr/animals">yuva bekleyen hayvanlara göz at</a>.</p>'
+    + '<p>Hayvanını mı kaybettin ya da sokakta sahibini arayan bir hayvan mı buldun? <a href="/tr/lost-found">Ücretsiz kayıp ya da bulunan hayvan ilanı ver</a>.</p>',
 }
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
@@ -274,6 +275,7 @@ const PAGE_INTRO = {
       '<ol><li>Başvuru alındı — başvurun sistemimizde.</li><li>Ekip incelemesi — profilini değerlendiriyoruz.</li><li>Karar e-postayla bildirilir — 3–5 iş günü içinde yanıt gönderilir.</li><li>Ev ziyareti — onaydan önce kısa bir ziyaret ayarlanabilir.</li></ol>',
       '<h2>Sahiplenme Profili Oluştur</h2><p>Hayvan sahiplerine eviniz hakkında bilgi ver; hayvanlarını emanet etmek konusunda kendilerini güvende hissetsinler.</p>',
       '<h2>Hayvan İlanı Ver</h2><p>Bir hayvan için ilan ver — aynı anda sahiplenme, geçici bakım ve/veya yardım için uygun olabilir.</p>',
+      '<p>Kendi hayvanını mı arıyorsun? <a href="/tr/lost-found">Kayıp ve bulunan hayvan ilanlarına bak</a> ya da kayıp ilanı ver.</p>',
       '<p><a href="/tr/animals">Hayvanlara göz at ve sahiplenme başvurusu gönder</a> — Paweero her zaman ücretsiz.</p>',
     ],
     '/animals/foster': [
@@ -303,6 +305,7 @@ const PAGE_INTRO = {
       '<h2>Bir bildirim nasıl yardım edildi olarak işaretlenir?</h2><p>Hayvana ulaşan gönüllü, onun güncel bir fotoğrafını yükler. Fotoğraf, bildireni ve ekibimizi kurtarmadan emin kılmak için hayvanın mevcut durumunu göstermelidir; fotoğraf olmadan bildirim yardım edildi olarak işaretlenemez.</p>',
       '<h2>Hayvanlara başka nasıl destek olunur?</h2><p>Hayvan ilanlarında Yardım Teklif Et\'i seçerek başka bir şekilde destek olabilirsin: maddi destek, ulaşım, geçici barınak, tıbbi yardım ya da mama ve malzeme.</p>',
       '<p>Henüz listelenmemiş tehlikedeki bir hayvan mı gördün? <a href="/tr/help">Yeni bildirim gönder</a>, gönüllüler yanıt verebilsin.</p>',
+      '<p>Bulduğun hayvan yaralı değil ama sahibini mi arıyor? <a href="/tr/lost-found">Bulunan hayvan ilanı ver</a>, ailesine kavuşmasına yardımcı ol.</p>',
     ],
   },
 }
