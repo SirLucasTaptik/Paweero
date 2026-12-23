@@ -12,7 +12,7 @@ export function pageMeta(COUNTRY_COUNT) {
             desc:"Bu sayfa ya da ilan artık mevcut değil." },
     },
     home: {
-      en: { title:"Paweero — Free Animal Welfare Platform in Turkey, Cyprus & the Gulf",
+      en: { title:"Paweero — Free Animal Welfare Platform: Turkey, Cyprus, Gulf",
             desc:`Adopt, foster, find a pet sitter, post a lost & found, or report animals in distress. Free across ${COUNTRY_COUNT} countries including Turkey, Cyprus, the UAE and the US.` },
       tr: { title:"Paweero — Türkiye, Kıbrıs ve Körfez için Ücretsiz Hayvan Refahı Platformu",
             desc:`Sahiplen, geçici bakım ver, bakıcı bul, kayıp ilanı ver ya da tehlikedeki hayvanları bildir. Türkiye, Kıbrıs, BAE ve ABD dahil ${COUNTRY_COUNT} ülkede ücretsiz.` },
