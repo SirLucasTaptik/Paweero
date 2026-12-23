@@ -194,11 +194,13 @@ const HOME_ABOUT = {
   en: '<h2>How Paweero works</h2><p>When someone reports an animal that needs help, people nearby can see the situation and offer help. Volunteers coordinate transport, food, medical support or temporary care, the animal receives veterinary or temporary care, and foster and adoption listings help it move toward a safe, permanent home.</p>'
     + '<h2>Who Paweero is for</h2><p>Paweero brings together animal lovers who spot an animal in need, volunteers who can offer their time, transport or resources, foster families, adopters, veterinarians, shelters and rescue organizations. Rescuers can list one animal for adoption, foster and help at the same time.</p>'
     + '<h2>Where Paweero works</h2><p>Paweero is free to use in Turkey, Cyprus, Poland, the United Arab Emirates, Qatar, Kuwait, Bahrain, Oman, Saudi Arabia and the United States. Learn more <a href="/en/about">about Paweero and its mission</a>.</p>'
-    + '<p>Spotted an injured or abandoned animal? <a href="/en/help">Report it now</a>, or <a href="/en/animals">browse animals waiting for a home</a>.</p>',
+    + '<p>Spotted an injured or abandoned animal? <a href="/en/help">Report it now</a>, or <a href="/en/animals">browse animals waiting for a home</a>.</p>'
+    + '<p>Lost your pet or found an animal? <a href="/en/lost-found">Report a lost pet or view found animals</a>.</p>',
   tr: '<h2>Paweero nasıl çalışır?</h2><p>Biri yardıma ihtiyacı olan bir hayvanı bildirdiğinde yakındaki insanlar durumu görüp yardım teklif edebilir. Gönüllüler ulaşım, mama, tıbbi destek ya da geçici bakımı organize eder; hayvan gerekli veteriner ya da geçici bakımı alır, geçici bakım ve sahiplenme ilanları da onun güvenli, kalıcı bir yuvaya ulaşmasına yardımcı olur.</p>'
     + '<h2>Paweero kimler için?</h2><p>Paweero; yardıma ihtiyacı olan bir hayvan gören hayvanseverleri, zamanını, aracını ya da imkânlarını sunabilen gönüllüleri, geçici bakım ailelerini, sahiplenenleri, veteriner hekimleri, barınakları ve kurtarma kuruluşlarını bir araya getirir. Kurtarıcılar bir hayvanı aynı anda sahiplenme, geçici bakım ve yardım için ilana koyabilir.</p>'
     + '<h2>Paweero nerede?</h2><p>Paweero; Türkiye, Kıbrıs, Polonya, Birleşik Arap Emirlikleri, Katar, Kuveyt, Bahreyn, Umman, Suudi Arabistan ve ABD\'de ücretsiz kullanılabilir. <a href="/tr/about">Paweero ve misyonu hakkında daha fazla bilgi al</a>.</p>'
-    + '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a> ya da <a href="/tr/animals">yuva bekleyen hayvanlara göz at</a>.</p>',
+    + '<p>Yaralı ya da terk edilmiş bir hayvan mı gördün? <a href="/tr/help">Hemen bildir</a> ya da <a href="/tr/animals">yuva bekleyen hayvanlara göz at</a>.</p>'
+    + '<p>Hayvanını mı kaybettin ya da bir hayvan mı buldun? <a href="/tr/lost-found">Kayıp ilanı ver ya da bulunan hayvanları görüntüle</a>.</p>',
 }
 const HOME_SECTION = Object.fromEntries(LANGS.map(lang => {
   const g = HOME_GOALS[lang]
