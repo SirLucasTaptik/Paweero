@@ -61,8 +61,23 @@ function entries(rest, extra = "") {
 }
 
 export default async function handler(req, res) {
+  // Sabit sayfalara da lastmod yazılır: ana sayfa ve liste sayfaları en yeni
+  // ilanları gösterdiği için tarihleri, o sayfada görünen en yeni ilanın tarihi.
+  const fetched = await Promise.all(SOURCES.map(src => fetchRows(src).catch(e => {
+    // Bir tablo okunamazsa haritanın geri kalanı yine de dönsün.
+    console.error("sitemap:", e.message);
+    return [];
+  })));
+  const newest = (rows) => rows.reduce((m, r) => (r.created_at && r.created_at > m ? r.created_at : m), "");
+  const newestBySeg = Object.fromEntries(SOURCES.map((src, i) => [src.seg, newest(fetched[i])]));
+  const newestAll = Object.values(newestBySeg).reduce((m, d) => (d > m ? d : m), "");
+  const staticLastmod = (path) => {
+    const d = path === "" ? newestAll : newestBySeg[path.split("/")[1]];
+    return d ? `<lastmod>${new Date(d).toISOString().slice(0, 10)}</lastmod>` : "";
+  };
+
   const parts = STATIC_PAGES.map(p =>
-    entries(p.path, `<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>`));
+    entries(p.path, `${staticLastmod(p.path)}<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority>`));
   // Dil öneki olmayan tek dilli statik sayfalar (public/free-animal-tracker,
   // public/free-animal-life-cycle-printables, public/free-animal-tracking-app).
   parts.push(`<url><loc>${SITE}/free-animal-tracker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
@@ -72,20 +87,14 @@ export default async function handler(req, res) {
   parts.push(`<url><loc>${SITE}/adopt-a-cyprus-cat</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   parts.push(`<url><loc>${SITE}/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`);
 
-  for (const src of SOURCES) {
-    try {
-      const rows = await fetchRows(src);
-      for (const row of rows) {
-        const slug = slugify(src.name(row));
-        const rest = `/${src.seg}/${row.id}${slug ? "-" + slug : ""}`;
-        const lastmod = row.created_at ? `<lastmod>${new Date(row.created_at).toISOString().slice(0, 10)}</lastmod>` : "";
-        parts.push(entries(rest, lastmod));
-      }
-    } catch (e) {
-      // Bir tablo okunamazsa haritanın geri kalanı yine de dönsün.
-      console.error("sitemap:", e.message);
+  SOURCES.forEach((src, i) => {
+    for (const row of fetched[i]) {
+      const slug = slugify(src.name(row));
+      const rest = `/${src.seg}/${row.id}${slug ? "-" + slug : ""}`;
+      const lastmod = row.created_at ? `<lastmod>${new Date(row.created_at).toISOString().slice(0, 10)}</lastmod>` : "";
+      parts.push(entries(rest, lastmod));
     }
-  }
+  });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
