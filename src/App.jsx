@@ -4024,7 +4024,7 @@ export default function App() {
                       needsHelp:false, canFoster:false, canAdopt:false,
                       urgent:false, isNew:false,
                     };
-                    return <ACard key={item.id} a={adapted} lang={lang} onClick={() => setDetailLF(item)} />;
+                    return <ACard key={item.id} a={adapted} lang={lang} href={itemPath(lang, "lostfound", item, item.name)} onClick={() => setDetailLF(item)} />;
                   })}
                 </div>
               ) : (() => {
@@ -5599,6 +5599,22 @@ function cardPlace(a, lang) {
     .join(", ");
 }
 
+// Kartlar tıklamayla açılıyor ama Google yalnızca <a href> bağlantılarını takip
+// eder; ilan sayfaları bu yüzden site içinden keşfedilemiyordu. Hayvanın adı
+// ilan sayfasına gerçek bir bağlantı. Normal tıklamada sayfa yenilenmez, kartın
+// kendi onClick'i çalışır; Ctrl/Cmd/orta tıkla yeni sekmede açılabilir.
+function CardLink({ a, lang, href, children }) {
+  return (
+    <a href={href || itemPath(lang, "animals", a, a.name)} style={{ color:"inherit", textDecoration:"none" }}
+      onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) { e.stopPropagation(); return; }
+        e.preventDefault();
+      }}>
+      {children}
+    </a>
+  );
+}
+
 function MiniCard({ a, lang, onClick }) {
   return (
     <div className="mini-card" onClick={onClick}>
@@ -5606,7 +5622,7 @@ function MiniCard({ a, lang, onClick }) {
         <ListingPhoto src={a.photo_url} alt={[a.name, a.breed?.[lang], a.city].filter(Boolean).join(", ")} size="50%" />
       </div>
       <div style={{ padding:"8px 10px" }}>
-        <div style={{ fontSize:12, fontWeight:600, color:"var(--dark)", marginBottom:1 }}>{a.name}</div>
+        <div style={{ fontSize:12, fontWeight:600, color:"var(--dark)", marginBottom:1 }}><CardLink a={a} lang={lang}>{a.name}</CardLink></div>
         <div style={{ fontSize:10, color:"var(--muted)", marginBottom:2 }}>{a.species[lang]} · {a.age[lang]}</div>
         <div style={{ fontSize:10, color:"var(--muted)" }}>📍 {cardPlace(a, lang)}</div>
       </div>
@@ -5614,7 +5630,7 @@ function MiniCard({ a, lang, onClick }) {
   );
 }
 
-function ACard({ a, mode, lang, onClick }) {
+function ACard({ a, mode, lang, onClick, href }) {
   const metaParts = [a.breed?.[lang], a.age?.[lang], a.gender?.[lang]].filter(Boolean);
   return (
     <div className="acard" onClick={onClick}>
@@ -5631,7 +5647,7 @@ function ACard({ a, mode, lang, onClick }) {
         )}
       </div>
       <div className="acard-body">
-        <div className="acard-name">{a.name}</div>
+        <div className="acard-name"><CardLink a={a} lang={lang} href={href}>{a.name}</CardLink></div>
         {metaParts.length > 0 && <div className="acard-meta">{metaParts.join(" · ")}</div>}
         <div className="tags" style={{ marginBottom:5 }}>
           {[
