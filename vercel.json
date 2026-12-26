@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/:lang(tr|en)/:type(animals|lost-found|help)/:slug",
@@ -12,7 +13,27 @@
       "destination": "/api/og?lang=:lang&type=:type&slug=:slug"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/:lang(tr|en)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en)/:tab(animals|lost-found|help|about|translator)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en)/:tab(animals|lost-found|help)/:seg",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(animals|lost-found|help|about|translator)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:tab(animals|lost-found|help)/:seg",
       "destination": "/index.html"
     }
   ],
