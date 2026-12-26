@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { AboutPage, ABOUT_STYLES, aboutNavLabel } from "./About.jsx";
+import { TranslatorPage, TRANSLATOR_STYLES, translatorNavLabel, translatorPromo } from "./Translator.jsx";
 
 // ─── SUPABASE ─────────────────────────────────────────────────────────────────
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://uyuqcpttdbejaakbwzyl.supabase.co";
@@ -963,8 +964,8 @@ const publicReporterLabel = (username, name, lang) => {
 // indeksleyecek tek bir sayfa vermek demek. Artık her görünümün gerçek bir
 // adresi var ve ilanlar tekil olarak paylaşılabiliyor.
 const SITE_URL = "https://paweero.com";
-const TAB_SEGMENT = { home:"", animals:"animals", lostfound:"lost-found", help:"help", about:"about" };
-const SEGMENT_TAB = { "":"home", "animals":"animals", "lost-found":"lostfound", "help":"help", "about":"about" };
+const TAB_SEGMENT = { home:"", animals:"animals", lostfound:"lost-found", help:"help", about:"about", translator:"translator" };
+const SEGMENT_TAB = { "":"home", "animals":"animals", "lost-found":"lostfound", "help":"help", "about":"about", "translator":"translator" };
 // Alt görünümler ayrı adres alır — /animals ve /animals/foster farklı listeler.
 // Varsayılan alt görünüm adrese yazılmaz: /animals ile /animals/adopt aynı sayfa
 // olurdu ve Google bunu kopya içerik sayardı. /animals/adopt yazılırsa çalışır,
@@ -1065,6 +1066,12 @@ const PAGE_META = {
           desc:"Paweero connects people, volunteers, foster families, adopters, veterinarians and organizations to make animal rescue and welfare more connected, transparent and effective." },
     tr: { title:"Paweero Hakkında | Hayvan Kurtarma ve Refah Platformu",
           desc:"Paweero; insanları, gönüllüleri, geçici bakım ailelerini, sahiplenenleri, veteriner hekimleri ve kurumları buluşturarak hayvan kurtarmayı daha bağlantılı, şeffaf ve etkili kılıyor." },
+  },
+  translator: {
+    en: { title:"Free Cat & Dog Translator — What Is My Pet Saying? | Paweero",
+          desc:"Let your phone listen to a cat or dog. Paweero recognises the sound — meow, purr, hiss, bark, growl, whimper, howl — and tells you what it usually means. Free, private, no sign-up." },
+    tr: { title:"Ücretsiz Kedi ve Köpek Çevirmeni — Ne Demek İstiyor? | Paweero",
+          desc:"Telefonun bir kediyi ya da köpeği dinlesin. Paweero sesi tanır — miyav, mırlama, tıslama, havlama, hırlama, inleme, uluma — ve genellikle ne anlama geldiğini söyler. Ücretsiz, üyeliksiz, ses telefonundan çıkmaz." },
   },
   help: {
     en: { title:"Report an Animal in Distress | Paweero",
@@ -1973,6 +1980,7 @@ const CSS = `
                  color:var(--muted); cursor:pointer; padding:6px 10px; }
   .site-foot-l:hover { color:var(--dark); }
   ${ABOUT_STYLES}
+  ${TRANSLATOR_STYLES}
   /* Yatay kayan seçenek sırası. Kenarlardan taşan padding, kaydırmanın
      ekranın kenarına kadar gittiğini gösteriyor — şeridin kesildiği izlenimi
      vermiyor. */
@@ -3741,6 +3749,10 @@ export default function App() {
             style={{ order:9 }}>
             {aboutNavLabel(lang)}
           </button>
+          <button className={`dnav ${tab === "translator" ? "on" : ""}`} onClick={() => goTab("translator")}
+            style={{ order:8 }}>
+            {translatorNavLabel(lang)}
+          </button>
           {TABS.map(tb => (
             <button key={tb.id} className={`dnav ${tab === tb.id ? "on" : ""} ${tb.id === "help" ? "red" : ""}`} onClick={() => goTab(tb.id)}>
               {t[tb.id === "lostfound" ? "lostFound" : tb.id] || tb.label}
@@ -3875,6 +3887,22 @@ export default function App() {
               {animals.map(a => <MiniCard key={a.id} a={a} lang={lang} onClick={() => setDetailA(a)} />)}
             </div>
 
+            {/* Hayvan Çevirmeni'ne ana sayfadan giriş. Alt çubuk dolu olduğu için
+                mobilde bu kart ve sayfa dibindeki bağlantı tek yol. */}
+            {(() => {
+              const promo = translatorPromo(lang);
+              return (
+                <button className="tl-promo" onClick={() => goTab("translator")}>
+                  <span className="tl-promo-i" aria-hidden="true">🎙️</span>
+                  <span className="tl-promo-b">
+                    <span className="tl-promo-t" style={{ display:"block" }}>{promo.title}</span>
+                    <span className="tl-promo-d" style={{ display:"block" }}>{promo.desc}</span>
+                  </span>
+                  <span className="tl-promo-c">{promo.cta}</span>
+                </button>
+              );
+            })()}
+
             <div className="divider" />
             <div className="sec-label">{t.browseByGoal}</div>
             <div className="ql-list">
@@ -3922,6 +3950,17 @@ export default function App() {
             )}
           </div>
         </>}
+
+        {/* ══════════════════════════ TRANSLATOR ═══════════════════════════ */}
+        {tab === "translator" && (
+          <TranslatorPage
+            lang={lang}
+            url={SITE_URL + tabPath(lang, "translator")}
+            onReport={() => { goTab("help"); setShowReportForm(true); }}
+            onWhatsApp={shareOnWhatsApp}
+            notify={say}
+          />
+        )}
 
         {/* ══════════════════════════════ ABOUT ════════════════════════════ */}
         {tab === "about" && (
@@ -5136,6 +5175,10 @@ export default function App() {
           gizli, alt çubuk dolu. Her sayfanın dibinde tek satırlık bağlantı. */}
       {tab !== "about" && (
         <div className="site-foot">
+          {tab !== "translator" && <>
+            <button className="site-foot-l" onClick={() => goTab("translator")}>{translatorNavLabel(lang)}</button>
+            <span aria-hidden="true" style={{ color:"var(--border)", margin:"0 10px" }}>·</span>
+          </>}
           <button className="site-foot-l" onClick={() => goTab("about")}>{aboutNavLabel(lang)}</button>
         </div>
       )}
