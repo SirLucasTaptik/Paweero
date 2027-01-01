@@ -36,8 +36,10 @@ export function pageMeta(COUNTRY_COUNT) {
             desc:"Paweero; insanları, gönüllüleri, geçici bakım ailelerini, sahiplenenleri, veteriner hekimleri ve kurumları buluşturarak hayvan kurtarmayı daha bağlantılı, şeffaf ve etkili kılıyor." },
     },
     translator: {
-      en: { title:"Free Cat & Dog Translator — What Is My Pet Saying? | Paweero",
-            desc:"Let your phone listen to a cat or dog. Paweero recognises the sound — meow, purr, hiss, bark, growl, whimper, howl — and tells you what it usually means. Free, private, no sign-up." },
+      // h1: ilk HTML'deki H1 başlıktan ayrı tutulur (Google sayfayı bu H1 ile eşleştiriyor).
+      en: { title:"Free Animal Translator for Cats & Dogs | Paweero",
+            h1:"Free Cat & Dog Translator — What Is My Pet Saying?",
+            desc:"Free animal translator for cats and dogs. Paweero recognises the sound — meow, purr, hiss, bark, growl, whimper, howl — and tells you what it usually means." },
       tr: { title:"Ücretsiz Kedi ve Köpek Çevirmeni — Ne Demek İstiyor? | Paweero",
             desc:"Telefonun bir kediyi ya da köpeği dinlesin. Paweero sesi tanır — miyav, mırlama, tıslama, havlama, hırlama, inleme, uluma — ve genellikle ne anlama geldiğini söyler. Ücretsiz, üyeliksiz, ses telefonundan çıkmaz." },
     },

@@ -299,6 +299,7 @@ const PAGE_INTRO = {
       '<h2>Is it really free?</h2><p>Yes. No sign-up, no limits, no ads.</p>',
       '<h2>Do you record or keep my audio?</h2><p>No. The sound is analysed inside your browser and is gone when you close the page.</p>',
       '<h2>Which animals does it understand?</h2><p>Cats and dogs. Other animals are not supported yet.</p>',
+      '<h2>An animal translator that leads to real help</h2><p>Paweero is a free animal welfare platform, and this animal translator is part of it. If a sound or the body-language signs suggest that a cat or dog is hurt, trapped or a baby on its own, <a href="/en/help">report the animal in distress</a>: people nearby can see the report and volunteers can coordinate transport, food, medical support or temporary care. If the animal looks like someone\'s missing pet, <a href="/en/lost-found">post a found animal listing</a> to help reunite it with its family.</p>',
       '<p>Does the animal seem hurt, trapped or alone? <a href="/en/help">Report it</a> so someone nearby can help.</p>',
     ],
   },
@@ -355,8 +356,8 @@ const PAGE_INTRO = {
 const INTRO_LINKS = {
   '/animals':        ['/animals/foster', '/lost-found', '/help', '/translator'],
   '/animals/foster': ['/animals', '/lost-found', '/help', '/translator'],
-  '/lost-found':     ['/help', '/animals', '/animals/foster'],
-  '/help':           ['/help/helped', '/lost-found', '/animals'],
+  '/lost-found':     ['/help', '/animals', '/animals/foster', '/translator'],
+  '/help':           ['/help/helped', '/lost-found', '/animals', '/translator'],
   '/help/helped':    ['/help', '/animals', '/animals/foster'],
   '/translator':     ['/help', '/lost-found', '/animals'],
 }
@@ -444,7 +445,7 @@ function prerenderPlugin() {
             r.key === 'home'
               ? [/(?<=<section data-seo="home"[^>]*>)[\s\S]*?(?=<\/section>)/, homeSection(lang, animals)]
               : [/<section data-seo="home"[^>]*>[\s\S]*?<\/section>/,
-                 `<h1 data-seo="h1" style="font-family:sans-serif;padding:0 20px;font-size:24px">${escAttr(meta.title.split(' | ')[0])}</h1>${pageIntro(lang, r.path, desc, animals)}`],
+                 `<h1 data-seo="h1" style="font-family:sans-serif;padding:0 20px;font-size:24px">${escAttr(meta.h1 || meta.title.split(' | ')[0])}</h1>${pageIntro(lang, r.path, desc, animals)}`],
           ]
           // Alt sayfalarda kırıntı yolu (BreadcrumbList). src/App.jsx'teki
           // applyBreadcrumb ile aynı yapı ve aynı data-seo etiketi: uygulama

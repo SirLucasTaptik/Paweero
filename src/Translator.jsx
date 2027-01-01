@@ -299,6 +299,8 @@ const C = {
       "The meaning shown is what that sound usually signals, taken from what is known about cat and dog behaviour. The same sound can mean different things, which is why every result says \"probably\" and tells you what to look at next.",
       "It is not a medical tool. If an animal seems unwell, a vet is the answer.",
     ],
+    rescueTitle: "An animal translator that leads to real help",
+    rescue: "Paweero is a free animal welfare platform, and this animal translator is part of it. If a sound or the body-language signs suggest that a cat or dog is hurt, trapped or a baby on its own, report the animal in distress: people nearby can see the report and volunteers can coordinate transport, food, medical support or temporary care. If the animal looks like someone's missing pet, post a found animal listing to help reunite it with its family.",
     faqTitle: "Questions",
     faq: [
       { q: "Is it really free?", a: "Yes. No sign-up, no limits, no ads." },
@@ -761,6 +763,13 @@ export function TranslatorPage({ lang = "en", url, onReport, onWhatsApp, notify 
           <h2 className="tl-h2">{c.howTitle}</h2>
           {c.how.map((p, i) => <p key={i} className="tl-p">{p}</p>)}
         </section>
+
+        {c.rescueTitle && (
+          <section className="tl-sec">
+            <h2 className="tl-h2">{c.rescueTitle}</h2>
+            <p className="tl-p">{c.rescue}</p>
+          </section>
+        )}
 
         <section className="tl-sec">
           <h2 className="tl-h2">{c.faqTitle}</h2>
