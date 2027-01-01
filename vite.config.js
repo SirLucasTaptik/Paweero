@@ -370,6 +370,9 @@ const pageIntro = (lang, path, desc, animals) => {
     const i = PRERENDER_ROUTES.findIndex(r => r.path === p)
     return `<li><a href="/${lang}${p}">${NAV_LABELS[lang][i]}</a></li>`
   }).join('')
+    // Ana sayfaya açıklayıcı metinli link (metin: ana sayfanın H1'i, HOME_GOALS).
+    // Menüdeki "Ana Sayfa" linki tek başına sayfanın konusunu anlatmıyordu.
+    + `<li><a href="/${lang}">${HOME_GOALS[lang].h1.replace(/\.$/, '')}</a></li>`
   return `<section data-seo="intro" style="font-family:sans-serif;padding:0 20px 16px"><p>${desc}</p>${parts.join('')}${list}<h2>${INTRO_LINKS_TITLE[lang]}</h2><ul>${links}</ul></section>`
 }
 
