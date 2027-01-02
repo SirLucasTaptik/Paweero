@@ -290,6 +290,9 @@ const PAGE_INTRO = {
     '/help/helped': [
       '<h2>How a report is marked as helped</h2><p>After reaching the animal, the volunteer uploads a current photo of it. The photo must show the animal\'s current condition so the reporter and our team can confirm the rescue; a report cannot be marked as helped without it.</p>',
       '<h2>Other ways to support animals</h2><p>On animal listings you can choose Offer Help and support in another way: financial support, transport, temporary shelter, medical assistance, or food and supplies.</p>',
+      '<h2>Animal Rescue Turkey: how Paweero helps</h2><p>Paweero is a free platform for animal rescue in Turkey, available in Turkish and English. The animals are not kept by Paweero: it brings together the people who find an animal in need and the volunteers, foster families, adopters, veterinarians, shelters and rescue organizations who can help.</p>'
+        + '<p>When an animal in Turkey is reported, volunteers nearby can coordinate transport, food, medical support or temporary care. The rescuer can then list the same animal for adoption, foster and help at the same time, so it can <a href="/en/animals">find a permanent home</a> or <a href="/en/animals/foster">a foster family</a>.</p>'
+        + '<p>You can follow rescue cases with the <a href="/free-animal-tracking-app">free tracking app</a> you add to your phone\'s home screen; no GPS device is needed. Selling animals is not allowed on Paweero: if you see a sale listing, please report it. Questions? <a href="/contact">Contact Paweero</a>.</p>',
       '<p>Spotted an animal in distress that is not listed yet? <a href="/en/help">Submit a new report</a> so volunteers can respond.</p>',
     ],
     // Metinler src/Translator.jsx'teki sayfa metinleriyle (lead, how, faq) aynı.
