@@ -20,4 +20,4 @@
 - [Kayıp ve Bulunan Hayvanlar | Paweero](https://paweero.com/tr/lost-found): Kaybolan hayvanını bildir ya da bulduğun bir hayvanı paylaş. 10 ülkede ücretsiz kayıp ilanları.
 - [Lost & Found Pets | Paweero](https://paweero.com/en/lost-found): Report a lost pet or an animal you have found. Free lost and found listings across 10 countries.
 - [Ücretsiz Kedi ve Köpek Çevirmeni | Paweero](https://paweero.com/tr/translator): Telefonun bir kediyi ya da köpeği dinlesin. Paweero sesi tanır (miyav, mırlama, tıslama, havlama, hırlama, inleme, uluma) ve genellikle ne anlama geldiğini söyler. Ücretsiz, üyeliksiz, ses telefonundan çıkmaz.
-- [Free Cat & Dog Translator | Paweero](https://paweero.com/en/translator): Let your phone listen to a cat or dog. Paweero recognises the sound (meow, purr, hiss, bark, growl, whimper, howl) and tells you what it usually means. Free, private, no sign-up.
+- [Free Animal Translator for Cats & Dogs | Paweero](https://paweero.com/en/translator): Paweero is a free animal translator for cats and dogs: let your phone listen and learn what a meow, purr, hiss, bark, growl or whimper usually means.
